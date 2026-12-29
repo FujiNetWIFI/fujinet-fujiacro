@@ -1,0 +1,70 @@
+# the keyboard: every character, the long line, a repeat, a page up and down,
+# the arrow keys, fast typing, all with the game's passes timed (passes.csv:
+# frame, input.c's count)
+until net_heard 1 1500
+wait 60
+say .abcdefghijklmnopqrstuvwxyz 0123456789
+wait 5
+text 1-lower
+ret
+wait 30
+say .ABCXYZ !"#$%&'()*+,-./:;<=>?@_
+wait 5
+text 2-marks
+ret
+wait 30
+# overlapping keys, ten a second
+roll the quick brown fox jumps over the lazy dog and runs off
+wait 5
+text 3-fast
+ret
+wait 30
+# a held key repeats
+hold Z 45
+wait 5
+text 4-held
+esc
+say 1
+bs
+bs
+wait 10
+text 5-empty
+say /help
+ret
+wait 60
+say /help
+ret
+wait 60
+say /help
+ret
+passes 90 passes.csv inp_passes
+text 6-help
+up
+wait 10
+text 7-up
+up
+wait 5
+text 8-top
+down
+wait 5
+text 9-down
+wait 5
+# CAPS LOCK, then a capital and a space with CAPS SHIFT still down; EDIT
+hold CAPS+2 4
+say ab
+hold CAPS+2 4
+say cd
+wait 5
+text 10-lock
+hold CAPS+A 60
+wait 5
+text 11-held
+hold CAPS+1 4
+wait 5
+text 12-edit
+# the joystick looks back
+hold JOYUP 5
+wait 5
+text 13-stick
+wait 30
+guard

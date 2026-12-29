@@ -1,0 +1,56 @@
+# a whole game in dev1, against bots: every phase, a name and room from the appkeys
+until net_heard 1 3000
+wait 120
+text 01-wait
+say hello all
+ret
+wait 90
+text 02-hello
+say /start
+ret
+until st 1 1200
+wait 60
+text 03-write
+say wrong words here
+text 04-typing
+ret
+wait 90
+text 05-refused
+say .talk while writing
+ret
+wait 60
+answer
+wait 90
+text 06-answered
+until st 2 3000
+wait 60
+text 07-vote
+say 1
+ret
+wait 90
+say 2
+ret
+wait 60
+say what a round
+ret
+wait 90
+text 08-voted
+until st 3 3000
+wait 200
+text 09-result
+until st 1 3000
+wait 30
+answer
+text 10-round2
+until st 2 3000
+say 1
+ret
+wait 60
+say 2
+ret
+until st 4 30000
+wait 120
+text 11-over
+peek net_resyncs 1
+peek net_resent 1
+guard

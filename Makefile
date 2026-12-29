@@ -86,3 +86,17 @@ adam: gen/config.h build/fnlib-adam/fujinet-adam.lib
 	python3 tools/adam/mksfx.py src/atari/sound.c gen/adam/snd.inc
 	python3 tools/adam/mkfont.py gen/adam/font.asm
 	tools/z80/z88dk $(MAKE) -f tools/adam/build.mk all scan
+
+# The ZX Spectrum with the FujiNet card: the same, fujinet-lib from its own
+# repository.
+FNLIB_ZX ?= $(HOME)/Workspace/fujinet-lib
+FNLIB_ZX_COMMIT = 9da0f05
+.PHONY: zxspectrum
+build/fnlib-zx/fujinet-zxspectrum.lib:
+	tools/z80/fnlib_zx.sh $(FNLIB_ZX) $(FNLIB_ZX_COMMIT) build/fnlib-zx
+
+zxspectrum: gen/config.h build/fnlib-zx/fujinet-zxspectrum.lib
+	@mkdir -p gen/zxspectrum
+	python3 tools/zx/mksfx.py src/atari/sound.c gen/zxspectrum/snd.inc
+	python3 tools/adam/mkfont.py gen/zxspectrum/font.asm
+	tools/z80/z88dk $(MAKE) -f tools/zx/build.mk all scan

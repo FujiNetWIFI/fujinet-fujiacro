@@ -1,0 +1,25 @@
+# capitals with CAPS SHIFT kept down over the spaces: no BREAK in it; then a
+# BREAK, which clears the line, and one with SPACE down first (a space)
+until net_heard 1 1500
+wait 60
+press CAPS
+hold R 4
+hold SPACE 4
+hold A 4
+hold SPACE 4
+let CAPS
+say te
+wait 5
+text 1-spaces
+esc
+wait 5
+text 2-cleared
+say a
+press SPACE
+press CAPS
+let SPACE
+let CAPS
+say b
+wait 5
+text 3-space
+guard

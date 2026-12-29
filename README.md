@@ -60,6 +60,16 @@ Keys: DELETE, BACKSPACE or the left arrow deletes, up and down look back through
 on the Atari and goes to the FujiNet's CONFIG at the title. Controller 1's stick looks back too, and
 its keypad types digits (`*` ESC, `#` RETURN).
 
+## The ZX Spectrum client
+
+`make zxspectrum SERVER=host:9917` makes `r2r/zxspectrum/acro.tap`, one tape for a 48K, 48K+, 128K, +2,
++2A or +3 with the FujiNet card (z88dk's zsdcc, in the `defoogi` container): 32 columns in color, the
+sounds on the AY chip, or on a 48K's beeper. It wants `fujinet-lib` beside this folder (`FNLIB_ZX`).
+
+Keys: CAPS SHIFT makes capitals (with 2 it locks them), SYMBOL SHIFT the marks printed in red, those of the E
+mode too. DELETE or the left arrow deletes, up and down (or a Kempston joystick) look back through the
+chat, BREAK or EDIT is as ESC on the Atari and goes to the FujiNet's CONFIG at the title.
+
 `src/` is shared by the clients to come (`net.c` the link, `play.c` the game's screen,
 `menus.c`, `appkey.c`); `src/atari/` is the machine: `scr.c` and `dsp.s` the text screen,
 `input.c` the keyboard, `nstream.s` FujiNet's netstream, `snd.s` the sounds. `src/apple2/`
@@ -70,6 +80,9 @@ is the same for the Apple II, with `lowlevel.s` its clock and `nstrans.c` the li
 `nstrans.c` the link over FUJINET.SYS's serial port or INT F5h.
 `src/adam/` has `scr.c` and `tms.asm` for the screen and the frame interrupt, `input.c` the keyboard and
 the controller, `snd.asm` the sounds, `eoscall.asm` and `nstrans.c` the link over AdamNet.
+`src/zxspectrum/` has `scr.c` and `row.asm` for the screen, `isr.asm` the frame interrupt, `input.c` and
+`keys.asm` the keyboard, `snd.asm` the sounds, `card.asm`, `nstrans.c` and `nsta.asm` the link through the
+card's mailbox.
 
 Tests: `tools/atarisim/rig.sh SCRIPT OUTDIR` plays a script live against a private server and
 fujinet-pc, on a cycle-exact emulator (`make -C tools/atarisim lib asim`) or FujiNet Go Atari
@@ -86,10 +99,13 @@ PC of the right speed, over the serial port and over the card's ROM.
 `tools/adamsim/` is the same for the ADAM, on adamcore (`make -C tools/adamsim`) and fujinet-pc-adam; its
 `guard` counts writes too fast for the video chip. `FAULT=hold` or `lose40` spoils the bus's replies, on a
 fujinet-pc-adam built with `clrfault.patch`. `tools/adam/subscan.py` looks for a compare zsdcc loses.
+`tools/zxsim/` is the same for the ZX Spectrum (`MODEL=48k` to `plus3`), on the core of a built
+fujinet-go-spectrum-desktop and its FujiNet: it boots the tape through CONFIG, types on the key matrix, and
+holds every cell of the screen to what the program meant.
 
 ## Where it runs
 
 The server is `acrod.service` on fujinet.online:9917 (`server/acrod.service`, `server/install.sh`);
 the disks are `atari/acro.atr`, `apple2/acro.po`, `coco/acro.dsk`,
-`msdos/acro.img` and `adam/acro.ddp` under `tnfs://apps.irata.online/fujiacro/`, built with
+`msdos/acro.img`, `adam/acro.ddp` and `zxspectrum/acro.tap` under `tnfs://apps.irata.online/fujiacro/`, built with
 `SERVER=fujinet.online:9917`.

@@ -30,6 +30,11 @@ uint8_t plat_rand(void);
 #define PLAT_CAPS 0
 #define PLAT_QUITS
 #endif
+#ifdef PLAT_IS_ZX
+#define PLAT_ID   PLAT_ZXSPECTRUM
+#define PLAT_CAPS 0
+#define PLAT_QUITS
+#endif
 #ifdef __MSDOS__
 #define PLAT_ID   PLAT_MSDOS
 #define PLAT_CAPS 0

@@ -8,3 +8,4 @@ tools/atarisim/gorun
 *.o
 tools/a2rig/a2rig
 tools/adamsim/adamrun
+tools/zxsim/zxrun

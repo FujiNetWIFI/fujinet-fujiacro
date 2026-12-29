@@ -1,0 +1,6 @@
+# no appkeys: BREAK at the title, back to the FujiNet's CONFIG
+wait 60
+text 1-title
+esc
+wait 400
+shot 2-config

@@ -21,6 +21,10 @@
 #define TXT_ESC    "ESC"
 #define TXT_RETURN "RETURN"
 #define TXT_QUIT   "ESC goes to CONFIG"
+#elif defined(PLAT_IS_ZX)
+#define TXT_ESC    "BREAK"
+#define TXT_RETURN "ENTER"
+#define TXT_QUIT   "BREAK goes to CONFIG"
 #elif defined(__MSDOS__)
 #define TXT_ESC    "ESC"
 #define TXT_RETURN "ENTER"
