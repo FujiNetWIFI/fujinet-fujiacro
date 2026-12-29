@@ -1,0 +1,16 @@
+# the sounds, into COCOWAV: a line said, the deal, the clock's last ticks
+boot
+wait 60
+until net_heard 1 1500
+wait 120
+say hey
+ret
+wait 90
+say /start
+ret
+until st 1 1500
+wait 60
+peek hz_five 1
+answer
+until st 2 3000
+wait 90

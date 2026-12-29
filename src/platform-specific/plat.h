@@ -17,6 +17,14 @@ uint8_t plat_rand(void);
 #define PLAT_ID   PLAT_ATARI
 #define PLAT_CAPS 0
 #endif
+#ifdef _CMOC_VERSION_
+#ifdef COCO3
+#define PLAT_ID   PLAT_COCO3
+#else
+#define PLAT_ID   PLAT_COCO
+#endif
+#define PLAT_CAPS 0
+#endif
 #ifdef __APPLE2__
 #define PLAT_ID   PLAT_APPLE2
 extern uint8_t plat_caps;       /* a II+ has no small letters */

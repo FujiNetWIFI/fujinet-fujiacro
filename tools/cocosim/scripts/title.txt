@@ -1,0 +1,12 @@
+# NAME= ROOM=: the title; CLEAR on a CoCo 3 is the other monitor's colors
+boot
+wait 60
+text 1-title
+peek composite 1
+tap CLEAR
+wait 5
+peek composite 1
+peek hz_five 1
+tap CLEAR
+wait 5
+peek composite 1

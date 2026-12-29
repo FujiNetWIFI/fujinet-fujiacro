@@ -11,8 +11,16 @@
 #define KEY_UP     28           /* (the arrows, or the stick) */
 #define KEY_DOWN   29
 
+#ifdef _CMOC_VERSION_
+#define TXT_ESC    "BREAK"
+#define TXT_RETURN "ENTER"
+#ifdef COCO3
+#define TXT_TITLE  "CLEAR: colors for the other monitor"
+#endif
+#else
 #define TXT_ESC    "ESC"
 #define TXT_RETURN "RETURN"
+#endif
 #ifdef __APPLE2__
 #define TXT_PICK   "Arrows, then " TXT_RETURN
 #else

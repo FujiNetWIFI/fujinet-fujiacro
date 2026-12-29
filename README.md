@@ -31,10 +31,21 @@ room). Control-up and Control-down, or the joystick, look back through the chat.
 Keys: the left arrow or DELETE deletes, the up and down arrows (Control-K and Control-J on a II+)
 look back through the chat, Esc is as on the Atari and quits at the title.
 
+## The CoCo client
+
+`make coco SERVER=host:9917` makes `r2r/coco/acro.dsk`, one disk for the CoCo 1/2 (32K) and the
+CoCo 3 (cmoc, lwtools and toolshed's decb on the host). `RUNM"ACRO"` picks the program: 32 columns
+in black and white, or the CoCo 3's own 40 columns in color.
+
+Keys: SHIFT makes capitals, the left arrow deletes, up and down look back through the chat, BREAK
+is as Esc on the Atari; CLEAR on a CoCo 3 changes between the RGB and composite monitor's colors.
+
 `src/` is shared by the clients to come (`net.c` the link, `play.c` the game's screen,
 `menus.c`, `appkey.c`); `src/atari/` is the machine: `scr.c` and `dsp.s` the text screen,
 `input.c` the keyboard, `nstream.s` FujiNet's netstream, `snd.s` the sounds. `src/apple2/`
 is the same for the Apple II, with `lowlevel.s` its clock and `nstrans.c` the link over SmartPort.
+`src/coco/` has a screen for each (`scr2.c`, `scr3.c`), `plat.c` the clock and the keyboard's scan,
+`snda.asm` the sounds, `nstrans.c` the link over DriveWire, `launch.asm` the program that picks.
 
 Tests: `tools/atarisim/rig.sh SCRIPT OUTDIR` plays a script live against a private server and
 fujinet-pc, on a cycle-exact emulator (`make -C tools/atarisim lib asim`) or FujiNet Go Atari
@@ -43,9 +54,11 @@ fujinet-pc, on a cycle-exact emulator (`make -C tools/atarisim lib asim`) or Fuj
 land, `badlink.py` is a line that is cut and garbled.
 `tools/a2rig/` is the same for the Apple II, on the core and FujiNet of a built
 fujinet-go-apple2-desktop (`make -C tools/a2rig`); its `text` command writes the screen as text.
+`tools/cocosim/` is the same for the CoCo, on MAME (`MACHINE=coco2b`, `coco3` or `coco3p`) and
+fujinet-pc-coco. `tools/atarisim/runs.sh` runs several scripts of any of the three at once.
 
 ## Where it runs
 
 The server is `acrod.service` on fujinet.online:9917 (`server/acrod.service`, `server/install.sh`);
-the disks are `atari/acro.atr` and `apple2/acro.po` under `tnfs://apps.irata.online/fujiacro/`, built with
+the disks are `atari/acro.atr`, `apple2/acro.po` and `coco/acro.dsk` under `tnfs://apps.irata.online/fujiacro/`, built with
 `SERVER=fujinet.online:9917`.

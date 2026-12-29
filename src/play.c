@@ -42,21 +42,21 @@ static const char *const hints[] = {
 /* how many of the letters the words typed so far answer */
 static uint8_t matched(void)
 {
-    uint8_t i, n = 0, word = 0;
+    uint8_t i, n = 0, in_word = 0;
     char c;
     for (i = 0; i < typed_n; ++i) {
         c = typed[i];
         if (c == ' ') {
-            word = 0;
+            in_word = 0;
             continue;
         }
-        if (word)
+        if (in_word)
             continue;
         if (c >= 'a' && c <= 'z')
             c -= 32;
         if (c < 'A' || c > 'Z')
             continue;
-        word = 1;                       /* a word goes by its first letter */
+        in_word = 1;                    /* a word goes by its first letter */
         if (n >= st[O_NLET] || c != st[O_LETTERS + n])
             break;
         ++n;
@@ -103,7 +103,9 @@ static void head(void)
         *p++ = '/';
         p = numstr(p, n);
         add(p, st[O_PHASE] == PH_WRITE ? " in" : " voted");
+#if SCR_COLS >= 40
         text(0, 24, INK_TEXT, b);
+#endif
     }
     if (secs) {
         i = 0;

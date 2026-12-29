@@ -47,3 +47,16 @@ apple2: gen/config.h _cache/fujinet-lib/$(FUJINET_LIB)-apple2/fujinet-apple2-$(F
 	@mkdir -p gen/apple2
 	python3 tools/apple2/mksfx.py src/atari/sound.c gen/apple2/sfx.s
 	defoogi make -f tools/apple2/build.mk FUJINET_LIB=$(FUJINET_LIB)
+
+# The CoCo 1/2 and the CoCo 3, on one disk: CMOC, lwtools and decb on the
+# host. The library is built from the commit FujiNet Golf uses.
+FNLIB_COCO = 8dd5d3cc8080d5451ada6d731e30b899304606ad
+.PHONY: coco
+_cache/fujinet-lib/coco/fujinet-lib/r2r/coco/libfujinet.coco.a:
+	@mkdir -p _cache/fujinet-lib/coco
+	[ -d _cache/fujinet-lib/coco/fujinet-lib ] || git clone https://github.com/FujiNetWIFI/fujinet-lib.git _cache/fujinet-lib/coco/fujinet-lib
+	git -C _cache/fujinet-lib/coco/fujinet-lib checkout -q $(FNLIB_COCO)
+	env -u FUJINET_LIB MAKEFLAGS= $(MAKE) -C _cache/fujinet-lib/coco/fujinet-lib coco/r2r
+
+coco: gen/config.h _cache/fujinet-lib/coco/fujinet-lib/r2r/coco/libfujinet.coco.a
+	$(MAKE) -f tools/coco/build.mk

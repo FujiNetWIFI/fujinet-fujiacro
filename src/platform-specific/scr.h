@@ -6,13 +6,18 @@
 
 #include <stdint.h>
 
-#if defined(__ATARI__) || defined(__APPLE2__)
+#if defined(_CMOC_VERSION_) && !defined(COCO3)
+#define SCR_COLS   32           /* a CoCo 1/2 */
+#define CHAT_KEEP  60           /* (its memory is what 32K leaves) */
+#else
 #define SCR_COLS   40
+#endif
 #define SCR_ROWS   24
 #define SCORE_ROWS 2            /* rows of scores under the letters */
+#ifndef CHAT_KEEP
 #define CHAT_KEEP  120          /* rows of chat kept to look back at */
-#define CHAT_HIST  60           /* ...and asked for on joining */
 #endif
+#define CHAT_HIST  60           /* ...and asked for on joining */
 #define CHAT_COLS  SCR_COLS
 #define CHAT_TOP   (1 + SCORE_ROWS)
 #define CHAT_ROWS  (SCR_ROWS - 2 - SCORE_ROWS)

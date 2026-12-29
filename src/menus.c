@@ -81,6 +81,9 @@ void title(void)
     centre(16, INK_TEXT, "Talk about it all the while.");
     scr_row(20, PAL_HILITE);
     centre(20, INK_TEXT, "Press " TXT_RETURN);
+#ifdef TXT_TITLE
+    centre(22, INK_HINT, TXT_TITLE);
+#endif
 #ifdef PLAT_QUITS
     centre(22, INK_TEXT, TXT_ESC " quits");
 #endif
@@ -100,7 +103,12 @@ void name_entry(void)
     scr_begin();
     scr_row(7, PAL_TITLE);
     centre(7, INK_TEXT, "What do they call you?");
+#if SCR_COLS < 40
+    centre(15, INK_TEXT, "Up to 8 letters or digits,");
+    centre(16, INK_TEXT, "then " TXT_RETURN);
+#else
     centre(15, INK_TEXT, "Up to 8 letters or digits, then " TXT_RETURN);
+#endif
     scr_show();
     for (;;) {
         my_name[n] = 0;
@@ -120,6 +128,16 @@ void name_entry(void)
     }
 }
 
+#if SCR_COLS < 40
+#define ROOM_COL 1
+#define HERE_COL 13
+#define HERE_GAP " "
+#else
+#define ROOM_COL 2
+#define HERE_COL 14
+#define HERE_GAP "  "
+#endif
+
 /* The server's rooms: pick one. 1: srv_table is it; 0: none, or ESC. */
 uint8_t room_list(void)
 {
@@ -135,26 +153,27 @@ uint8_t room_list(void)
     scr_begin();
     scr_row(1, PAL_TITLE);
     centre(1, INK_TEXT, "FujiAcro: the rooms");
-    text(4, 2, INK_HINT, "Room          Here");
+    text(4, ROOM_COL, INK_HINT, "Room");
+    text(4, ROOM_COL + HERE_COL, INK_HINT, "Here");
     centre(18, INK_TEXT, TXT_PICK);
     centre(19, INK_TEXT, TXT_ESC " goes back");
     scr_show();
     for (;;) {
         for (i = 0; i < n; ++i) {
             const uint8_t *r = rooms[i];
-            memset(line, ' ', 14);
+            memset(line, ' ', HERE_COL);
             for (k = 0; k < 12 && r[8 + k]; ++k)
                 line[k] = r[8 + k];
-            p = numstr(line + 14, r[20]);
+            p = numstr(line + HERE_COL, r[20]);
             p = add(p, " of ");
             p = numstr(p, r[21]);
-            p = add(p, "  ");
+            p = add(p, HERE_GAP);
             k = r[22] < 5 ? r[22] : 0;
             p = add(p, phase[k]);
             if (k >= PH_WRITE && k <= PH_RESULT)
                 numstr(p, r[23]);
             scr_row(6 + i, i == cur ? PAL_HILITE : PAL_CHAT);
-            text(6 + i, 2, INK_TEXT, line);
+            text(6 + i, ROOM_COL, INK_TEXT, line);
         }
         drawn = cur;
         do {
