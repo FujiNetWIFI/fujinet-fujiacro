@@ -1,0 +1,6 @@
+# no appkeys: ESC at the title, back to the system
+wait 60
+text 1-title
+esc
+ms 5000
+screen 2-system

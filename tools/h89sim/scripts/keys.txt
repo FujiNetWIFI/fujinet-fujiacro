@@ -1,0 +1,57 @@
+# the keyboard: every character, the long line, a page up and down, fast
+# typing (with the game's passes counted), f1, and the screen drawn again
+until net_heard 1 1500
+wait 60
+say .abcdefghijklmnopqrstuvwxyz 0123456789
+wait 5
+text 1-lower
+ret
+wait 30
+say .ABCXYZ !"#$%&'()*+,-./:;<=>?@[\]^_`{|}~
+wait 5
+text 2-marks
+ret
+wait 30
+roll .the quick brown fox jumps over the lazy dog and runs off to bed
+wait 5
+text 3-fast
+bs
+bs
+key left
+key delete
+wait 5
+text 4-four-fewer
+esc
+wait 10
+say 1
+bs
+bs
+wait 10
+text 5-empty
+rate 120
+say /help
+ret
+wait 60
+say /help
+ret
+wait 60
+say /help
+ret
+rate 90
+busy help
+text 6-help
+up
+busy page
+text 7-up
+up
+wait 5
+text 8-top
+down
+wait 5
+text 9-down
+key erase
+busy repaint
+text 10-again
+key f1
+wait 10
+guard

@@ -100,3 +100,18 @@ zxspectrum: gen/config.h build/fnlib-zx/fujinet-zxspectrum.lib
 	python3 tools/zx/mksfx.py src/atari/sound.c gen/zxspectrum/snd.inc
 	python3 tools/adam/mkfont.py gen/zxspectrum/font.asm
 	tools/z80/z88dk $(MAKE) -f tools/zx/build.mk all scan
+
+# The Heathkit H89, under CP/M and HDOS, each on a disk of 100K; h89-boot
+# makes a CP/M disk that boots (it wants fujinet-go-h89-desktop, built).
+FNLIB_H89 ?= $(HOME)/Workspace/fujinet-lib
+FNLIB_H89_COMMIT = 9f2951b
+.PHONY: h89 h89-boot
+build/fnlib-h89/fujinet-h89.lib:
+	tools/z80/fnlib_h89.sh $(FNLIB_H89) $(FNLIB_H89_COMMIT) build/fnlib-h89
+
+h89: gen/config.h build/fnlib-h89/fujinet-h89.lib
+	tools/z80/z88dk $(MAKE) -f tools/h89/build.mk OS=cpm all scan
+	tools/z80/z88dk $(MAKE) -f tools/h89/build.mk OS=hdos
+
+h89-boot: h89
+	tools/h89/mkboot.sh r2r/h89-cpm/acro.com r2r/h89-cpm/acro-boot.h8d

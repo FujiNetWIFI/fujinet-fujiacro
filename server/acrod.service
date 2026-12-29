@@ -24,6 +24,7 @@ Environment=ACRO_CLIENT_COCO=tnfs://apps.irata.online/fujiacro/coco/acro.dsk
 Environment=ACRO_CLIENT_MSDOS=tnfs://apps.irata.online/fujiacro/msdos/acro.img
 Environment=ACRO_CLIENT_ADAM=tnfs://apps.irata.online/fujiacro/adam/acro.ddp
 Environment=ACRO_CLIENT_ZXSPECTRUM=tnfs://apps.irata.online/fujiacro/zxspectrum/acro.tap
+Environment=ACRO_CLIENT_H89=tnfs://apps.irata.online/fujiacro/h89/acro.h8d
 DynamicUser=yes
 Restart=on-failure
 RestartSec=5

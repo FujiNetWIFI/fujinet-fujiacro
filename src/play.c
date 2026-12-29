@@ -389,8 +389,12 @@ static void look(uint8_t up)
         chat_back = most - chat_back < PAGE ? most : chat_back + PAGE;
     else
         chat_back = chat_back < PAGE ? 0 : chat_back - PAGE;
-    if (chat_back != was)
+    if (chat_back != was) {
+#ifdef __H89__                          /* (a line at 9600 baud: most of the page is there already) */
+        scr_shift(CHAT_TOP, up ? chat_back - was : was - chat_back, !up);
+#endif
         chat_all();
+    }
 }
 
 uint8_t play_frame(void)

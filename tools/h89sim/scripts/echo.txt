@@ -1,0 +1,15 @@
+# how soon a key shows, at rest and with chat coming in; a page of chat's time
+until net_heard 1 1500
+wait 90
+echo quick brown fox
+say  end
+esc
+wait 30
+say /start
+ret
+until st 1 1500
+wait 60
+echo .hey there
+esc
+wait 30
+rate 300

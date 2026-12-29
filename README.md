@@ -70,6 +70,18 @@ Keys: CAPS SHIFT makes capitals (with 2 it locks them), SYMBOL SHIFT the marks p
 mode too. DELETE or the left arrow deletes, up and down (or a Kempston joystick) look back through the
 chat, BREAK or EDIT is as ESC on the Atari and goes to the FujiNet's CONFIG at the title.
 
+## The Heathkit H89 client
+
+`make h89 SERVER=host:9917` makes `r2r/h89-cpm/acro.h8d` (Heath CP/M 2.2.04) and `r2r/h89-hdos/acro.h8d`
+(HDOS 2.0), data disks of 100K, and `make h89-boot` a CP/M disk that boots, `r2r/h89-cpm/acro-boot.h8d`
+(z88dk's zsdcc, in the `defoogi` container). They want `fujinet-lib` beside this folder (`FNLIB_H89`),
+the last also a built `fujinet-go-h89-desktop`. Run `ACRO`: 80 columns, one types on the terminal's 25th
+line. The line's speed stays as it is set, 9600 baud or 19200.
+
+Keys: BACK SPACE, DELETE or the keypad's 4 deletes, its 8 and 2 (the arrows) look back through the chat,
+ESC is as on the Atari and goes back to CP/M or HDOS at the title. f1 turns the bell off and on, f5 or
+ERASE draws the screen again.
+
 `src/` is shared by the clients to come (`net.c` the link, `play.c` the game's screen,
 `menus.c`, `appkey.c`); `src/atari/` is the machine: `scr.c` and `dsp.s` the text screen,
 `input.c` the keyboard, `nstream.s` FujiNet's netstream, `snd.s` the sounds. `src/apple2/`
@@ -83,6 +95,9 @@ the controller, `snd.asm` the sounds, `eoscall.asm` and `nstrans.c` the link ove
 `src/zxspectrum/` has `scr.c` and `row.asm` for the screen, `isr.asm` the frame interrupt, `input.c` and
 `keys.asm` the keyboard, `snd.asm` the sounds, `card.asm`, `nstrans.c` and `nsta.asm` the link through the
 card's mailbox.
+`src/h89/` has `scr.c`, `h19.c` and `h19row.asm` for the screen (only what differs goes down the
+terminal's line), `h89io.asm` the console and the clock, `fbport.c`, `nstrans.c` and `nsfast.asm` the link
+through the card's port, `tpa.asm` HDOS's memory check.
 
 Tests: `tools/atarisim/rig.sh SCRIPT OUTDIR` plays a script live against a private server and
 fujinet-pc, on a cycle-exact emulator (`make -C tools/atarisim lib asim`) or FujiNet Go Atari
@@ -102,10 +117,13 @@ fujinet-pc-adam built with `clrfault.patch`. `tools/adam/subscan.py` looks for a
 `tools/zxsim/` is the same for the ZX Spectrum (`MODEL=48k` to `plus3`), on the core of a built
 fujinet-go-spectrum-desktop and its FujiNet: it boots the tape through CONFIG, types on the key matrix, and
 holds every cell of the screen to what the program meant.
+`tools/h89sim/` is the same for the H89 (`H89_OS=hdos`, `FN0=1`), on a copy of the core of
+fujinet-go-h89-desktop whose card and console port keep a real one's time (`pace/`; `STOCK=1`: the
+desktop's own).
 
 ## Where it runs
 
 The server is `acrod.service` on fujinet.online:9917 (`server/acrod.service`, `server/install.sh`);
 the disks are `atari/acro.atr`, `apple2/acro.po`, `coco/acro.dsk`,
-`msdos/acro.img`, `adam/acro.ddp` and `zxspectrum/acro.tap` under `tnfs://apps.irata.online/fujiacro/`, built with
+`msdos/acro.img`, `adam/acro.ddp`, `zxspectrum/acro.tap`, `h89/acro.h8d` and `h89-hdos/acro.h8d` under `tnfs://apps.irata.online/fujiacro/`, built with
 `SERVER=fujinet.online:9917`.
