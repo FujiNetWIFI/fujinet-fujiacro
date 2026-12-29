@@ -1,0 +1,27 @@
+; hw.inc -- the chips and the OS's shadows (atari.h has the same for C).
+COLPF1  = $D017
+COLPF2  = $D018
+COLBK   = $D01A
+PRIOR   = $D01B
+GRACTL  = $D01D
+
+AUDF1   = $D200
+AUDC1   = $D201
+AUDCTL  = $D208
+
+DMACTL  = $D400
+DLISTL  = $D402
+WSYNC   = $D40A
+NMIEN   = $D40E
+
+CRITIC  = $0042
+ATRACT  = $004D
+VDSLST  = $0200
+SDMCTL  = $022F
+GPRIOR  = $026F
+COLOR1  = $02C5
+COLOR2  = $02C6
+KEYDEL  = $02F1
+CH      = $02FC
+SETVBV  = $E45C
+SYSVBV  = $E45F

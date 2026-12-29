@@ -1,0 +1,65 @@
+# the keyboard: every character, the long line, a repeat, a page up and down,
+# the arrow keys, fast typing, all with the game's passes timed (passes.csv:
+# frame, input.c's count)
+wait 240
+boot @inp_passes
+untilne @net_heard 0 1500
+wait 60
+trace passes.csv @inp_passes
+type .abcdefghijklmnopqrstuvwxyz 0123456789
+wait 5
+shot 1-lower
+ret
+wait 30
+type .ABCXYZ !"#$%&'()*+,-./:;<=>?@[\]^_
+wait 5
+shot 2-marks
+ret
+wait 30
+# fast: a key every 4 frames, 15 a second
+hold 2
+type .the quick brown fox jumps over the lazy dog and runs off
+wait 5
+shot 3-fast
+ret
+hold 4
+wait 30
+# a held key repeats
+key z
+wait 84
+nokey
+wait 5
+shot 4-held
+esc
+type 1
+bs
+bs
+wait 10
+shot 5-empty
+type /help
+ret
+wait 60
+type /help
+ret
+wait 60
+type /help
+ret
+wait 90
+shot 6-help
+joy0 1
+wait 3
+joy0 0
+wait 10
+shot 7-up
+joy0 1
+wait 60
+joy0 0
+wait 5
+shot 8-top
+joy0 2
+wait 60
+joy0 0
+wait 5
+shot 9-down
+trace off
+wait 60

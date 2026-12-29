@@ -1,0 +1,14 @@
+# where the display's interrupts land, in a live game (dlicheck.py -log)
+wait 240
+boot @inp_passes
+untilne @net_heard 0 2000
+wait 60
+type /start
+ret
+until @st 1 1500
+dli game.dli
+answer @st
+until @st 2 3000
+wait 200
+dli off
+shot vote

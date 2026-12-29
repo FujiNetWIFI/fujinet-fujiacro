@@ -1,0 +1,8 @@
+build/
+_cache/
+r2r/
+__pycache__/
+gen/
+tools/atarisim/asim
+tools/atarisim/gorun
+*.o

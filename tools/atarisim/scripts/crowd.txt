@@ -1,0 +1,28 @@
+# a full room (EXTRA: nine acroterms), a 64-letter phrase, the sound
+wait 240
+boot @inp_passes
+untilne @net_heard 0 1500
+wait 200
+shot 1-room
+type /start
+ret
+until @st 1 1500
+wav crowd.wav
+hold 2
+type .this line is as long as a line can be, sixty-five letters, xyzzy
+wait 10
+shot 2-long
+ret
+wait 60
+answer @st
+wait 60
+shot 3-in
+until @st 2 3000
+wait 100
+shot 4-vote
+type 3
+ret
+until @st 3 3000
+wait 100
+wav off
+shot 5-result

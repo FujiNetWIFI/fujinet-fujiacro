@@ -1,0 +1,24 @@
+/* input.h -- the keyboard, and a joystick where there is one. */
+#ifndef INPUT_H
+#define INPUT_H
+
+#include <stdint.h>
+
+#define KEY_NONE   0
+#define KEY_BACK   8
+#define KEY_RETURN 13
+#define KEY_ESC    27
+#define KEY_UP     28           /* (the arrows, or the stick) */
+#define KEY_DOWN   29
+
+#define TXT_ESC    "ESC"
+#define TXT_RETURN "RETURN"
+
+void input_init(void);
+void input_poll(void);          /* once a frame: what was typed goes in a queue */
+uint8_t input_key(void);        /* the next key: ASCII or KEY_*, KEY_NONE: none */
+
+/* Test hook: a key put here is typed. */
+extern uint8_t inp_hook_key;
+
+#endif

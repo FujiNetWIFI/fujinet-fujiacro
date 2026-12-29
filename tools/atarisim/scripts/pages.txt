@@ -1,0 +1,49 @@
+# looking back through the chat, a key held, with chat arriving meanwhile
+wait 240
+boot @inp_passes
+untilne @net_heard 0 1500
+wait 60
+type /start
+ret
+until @st 1 1500
+hold 2
+type /help
+ret
+wait 50
+type /help
+ret
+wait 50
+type /help
+ret
+wait 50
+type /help
+ret
+wait 90
+shot 0-bottom
+trace passes.csv @inp_passes,@chat_back
+joy0 1
+wait 3
+joy0 0
+wait 10
+shot 1-up
+joy0 1
+wait 60
+joy0 0
+wait 5
+shot 2-top
+until @st 2 3000
+wait 60
+shot 3-stays
+joy0 2
+wait 60
+joy0 0
+wait 5
+shot 4-bottom
+joy0 1
+wait 3
+joy0 0
+wait 10
+type hey
+ret
+wait 60
+shot 5-said

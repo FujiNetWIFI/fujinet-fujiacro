@@ -1,0 +1,12 @@
+# the lobby's room, but nobody at that address; then the default server, neither
+wait 240
+boot @inp_passes
+wait 300
+shot 1
+wait 600
+shot 2
+ret
+wait 600
+shot 3
+wait 1500
+shot 4

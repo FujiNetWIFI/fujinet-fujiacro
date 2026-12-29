@@ -1,0 +1,29 @@
+# /etc/systemd/system/acrod.service
+# acrod.service -- the FujiAcro server on fujinet.online:9917 (the game's
+# stream: FujiNet netstream), laid out like golfd there. Installed by
+#
+#   sudo sh ~tschak/fujiacro/install.sh
+[Unit]
+Description=FujiAcro server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+WorkingDirectory=/srv/fujiacro
+ExecStart=/srv/fujiacro/acrod
+Environment=ACRO_STREAM_ADDR=:9917
+# Lobby listing (lobby key 0x15). Comment ACRO_LOBBY out (and restart) to
+# take the rooms off the lobby. A new platform's client: one more
+# ACRO_CLIENT_ line.
+Environment=ACRO_LOBBY=prod
+Environment=ACRO_REGION=us
+Environment=ACRO_SERVER_URL=tcp://fujinet.online:9917/
+Environment=ACRO_CLIENT_ATARI=tnfs://apps.irata.online/fujiacro/atari/acro.atr
+DynamicUser=yes
+Restart=on-failure
+RestartSec=5
+# acrod posts "offline" to the lobby on SIGTERM: give it the time
+TimeoutStopSec=20
+
+[Install]
+WantedBy=multi-user.target

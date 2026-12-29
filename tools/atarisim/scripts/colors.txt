@@ -1,0 +1,12 @@
+wait 240
+boot @inp_passes
+untilne @net_heard 0 1500
+wait 120
+shot welcome
+dli row.dli
+gtia row.gtia
+wait 3
+gtia off
+dli off
+peek @rw_c1 24
+peek @rw_c2 24

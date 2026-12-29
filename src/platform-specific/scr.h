@@ -1,0 +1,40 @@
+/* scr.h -- a screen of text. A row has a kind (PAL_*), and each run of
+ * letters written in it an ink (INK_*, or INK_SEAT + a seat): a machine
+ * shows what it can of the two. */
+#ifndef SCR_H
+#define SCR_H
+
+#include <stdint.h>
+
+#ifdef __ATARI__
+#define SCR_COLS   40
+#define SCR_ROWS   24
+#define SCORE_ROWS 2            /* rows of scores under the letters */
+#define CHAT_KEEP  120          /* rows of chat kept to look back at */
+#define CHAT_HIST  60           /* ...and asked for on joining */
+#endif
+#define CHAT_COLS  SCR_COLS
+#define CHAT_TOP   (1 + SCORE_ROWS)
+#define CHAT_ROWS  (SCR_ROWS - 2 - SCORE_ROWS)
+#define INPUT_ROW  (SCR_ROWS - 1)
+
+enum {
+    PAL_CHAT, PAL_SYSTEM, PAL_NOTE, PAL_DEAL, PAL_ENTRY, PAL_WIN, PAL_RESULT,   /* proto.h's ST_*, in its order */
+    PAL_HEAD, PAL_SCORE, PAL_INPUT, PAL_TITLE, PAL_HILITE, N_PALS
+};
+enum {
+    INK_TEXT, INK_LETTER, INK_LIT, INK_LATE, INK_NUMBER, INK_ME, INK_HINT, INK_SEAT
+};
+
+void scr_init(void);
+void scr_begin(void);                           /* clear, all rows PAL_CHAT; off */
+void scr_row(uint8_t row, uint8_t pal);         /* a row's kind; it is cleared */
+void scr_put(uint8_t row, uint8_t col, uint8_t ink, const char *s, uint8_t n);
+/* Between scr_open and scr_close the row is made out of sight, and shown whole:
+ * one that is drawn again and again never blinks. */
+void scr_open(uint8_t row, uint8_t pal);
+void scr_close(void);
+void scr_up(uint8_t row, uint8_t n);            /* rows row+1.. move up one, with their kinds */
+void scr_show(void);                            /* on, from the next frame */
+
+#endif
