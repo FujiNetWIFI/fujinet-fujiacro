@@ -50,6 +50,16 @@ PCjr or Tandy 1000 with FUJINET.SYS or the FujiNet card (Open Watcom, in the `de
 Keys: Backspace, Del or the left arrow deletes, up, down and the page keys look back through the
 chat, Esc is as on the Atari and goes to the FujiNet lobby at the title.
 
+## The ADAM client
+
+`make adam SERVER=host:9917` makes `r2r/adam/acro.ddp`, a data pack, and `acro.dsk`, the same on a
+disk (z88dk's zsdcc, in the `defoogi` container): 32 columns in color. It wants `fujinet-lib-experimental`
+beside this folder (`FNLIB_EXP`).
+
+Keys: DELETE, BACKSPACE or the left arrow deletes, up and down look back through the chat, ESC is as
+on the Atari and goes to the FujiNet's CONFIG at the title. Controller 1's stick looks back too, and
+its keypad types digits (`*` ESC, `#` RETURN).
+
 `src/` is shared by the clients to come (`net.c` the link, `play.c` the game's screen,
 `menus.c`, `appkey.c`); `src/atari/` is the machine: `scr.c` and `dsp.s` the text screen,
 `input.c` the keyboard, `nstream.s` FujiNet's netstream, `snd.s` the sounds. `src/apple2/`
@@ -58,6 +68,8 @@ is the same for the Apple II, with `lowlevel.s` its clock and `nstrans.c` the li
 `snda.asm` the sounds, `nstrans.c` the link over DriveWire, `launch.asm` the program that picks.
 `src/msdos/` has `scr.c` and `scra.asm` for the screen, `timer.asm` the clock, `spk.c` the speaker,
 `nstrans.c` the link over FUJINET.SYS's serial port or INT F5h.
+`src/adam/` has `scr.c` and `tms.asm` for the screen and the frame interrupt, `input.c` the keyboard and
+the controller, `snd.asm` the sounds, `eoscall.asm` and `nstrans.c` the link over AdamNet.
 
 Tests: `tools/atarisim/rig.sh SCRIPT OUTDIR` plays a script live against a private server and
 fujinet-pc, on a cycle-exact emulator (`make -C tools/atarisim lib asim`) or FujiNet Go Atari
@@ -67,14 +79,17 @@ land, `badlink.py` is a line that is cut and garbled.
 `tools/a2rig/` is the same for the Apple II, on the core and FujiNet of a built
 fujinet-go-apple2-desktop (`make -C tools/a2rig`); its `text` command writes the screen as text.
 `tools/cocosim/` is the same for the CoCo, on MAME (`MACHINE=coco2b`, `coco3` or `coco3p`) and
-fujinet-pc-coco. `tools/atarisim/runs.sh` runs several scripts of any of the four at once.
+fujinet-pc-coco. `tools/atarisim/runs.sh` runs several scripts of any of them at once.
 `tools/dossim/` is the same for MS-DOS, on MAME (`VER=cga`, `vga`, `ega`, `mda` or `jr`) and
 fujinet-pc-rs232; `86box.sh` and `isa.sh` time a build that plays by itself (`XFLAGS=-DBENCH`) on a
 PC of the right speed, over the serial port and over the card's ROM.
+`tools/adamsim/` is the same for the ADAM, on adamcore (`make -C tools/adamsim`) and fujinet-pc-adam; its
+`guard` counts writes too fast for the video chip. `FAULT=hold` or `lose40` spoils the bus's replies, on a
+fujinet-pc-adam built with `clrfault.patch`. `tools/adam/subscan.py` looks for a compare zsdcc loses.
 
 ## Where it runs
 
 The server is `acrod.service` on fujinet.online:9917 (`server/acrod.service`, `server/install.sh`);
-the disks are `atari/acro.atr`, `apple2/acro.po`, `coco/acro.dsk` and
-`msdos/acro.img` under `tnfs://apps.irata.online/fujiacro/`, built with
+the disks are `atari/acro.atr`, `apple2/acro.po`, `coco/acro.dsk`,
+`msdos/acro.img` and `adam/acro.ddp` under `tnfs://apps.irata.online/fujiacro/`, built with
 `SERVER=fujinet.online:9917`.

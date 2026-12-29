@@ -17,6 +17,10 @@
 #ifdef COCO3
 #define TXT_TITLE  "CLEAR: colors for the other monitor"
 #endif
+#elif defined(PLAT_IS_ADAM)
+#define TXT_ESC    "ESC"
+#define TXT_RETURN "RETURN"
+#define TXT_QUIT   "ESC goes to CONFIG"
 #elif defined(__MSDOS__)
 #define TXT_ESC    "ESC"
 #define TXT_RETURN "ENTER"

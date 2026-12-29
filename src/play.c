@@ -371,9 +371,10 @@ void play_state(void)
     uint8_t c = st[O_CLOCK];
     head();
     scores();
-    if (st[O_TURN] != shown_turn) {
-        shown_turn = st[O_TURN];
+    if (shown_turn != st[O_TURN]) {
         snd_cue(cues[st[O_PHASE]]);
+        shown_turn = st[O_TURN];        /* (after the call: compared and stored in one go, zsdcc stores
+                                         * the difference) */
         if (!typed_n)
             input_line();
     } else if (c != shown_clock && c && c <= 10 && (st[O_PHASE] == PH_WRITE || st[O_PHASE] == PH_VOTE))

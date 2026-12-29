@@ -1,0 +1,13 @@
+# CONFIG=1: the Adam boots the FujiNet's CONFIG first, as a user's does; its
+# BOOT key (SmartKey VI) then boots the disk, and the game must join
+wait 1100
+shot 1-config.ppm
+key 0x86
+guard reset
+until net_heard 1 4000
+wait 240
+text 2-room
+peekw frame_count
+wait 60
+peekw frame_count
+guard

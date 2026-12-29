@@ -1,0 +1,6 @@
+# no appkeys: ESC at the title, back to the FujiNet's CONFIG
+until inp_passes 60 3000
+text 1-title
+esc
+wait 1300
+shot 2-config.ppm

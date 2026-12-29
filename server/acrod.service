@@ -22,6 +22,7 @@ Environment=ACRO_CLIENT_ATARI=tnfs://apps.irata.online/fujiacro/atari/acro.atr
 Environment=ACRO_CLIENT_APPLE2=tnfs://apps.irata.online/fujiacro/apple2/acro.po
 Environment=ACRO_CLIENT_COCO=tnfs://apps.irata.online/fujiacro/coco/acro.dsk
 Environment=ACRO_CLIENT_MSDOS=tnfs://apps.irata.online/fujiacro/msdos/acro.img
+Environment=ACRO_CLIENT_ADAM=tnfs://apps.irata.online/fujiacro/adam/acro.ddp
 DynamicUser=yes
 Restart=on-failure
 RestartSec=5

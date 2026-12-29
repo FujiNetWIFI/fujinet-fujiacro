@@ -1,0 +1,40 @@
+# controller 1: the keypad types digits and RETURN, the stick looks back;
+# then the clock as a 50 Hz machine counts it (six sixtieths in five frames)
+until net_heard 1 3000
+wait 60
+say /help
+ret
+wait 60
+say /help
+ret
+wait 60
+say /help
+ret
+wait 60
+joy 0x7E 0x7F
+wait 10
+joy 0x7F 0x7F
+wait 10
+text 1-up
+joy 0x7B 0x7F
+wait 10
+joy 0x7F 0x7F
+joy 0x7F 0x74
+wait 10
+joy 0x7F 0x7F
+wait 10
+joy 0x7F 0x72
+wait 10
+joy 0x7F 0x7F
+wait 10
+text 2-digits
+joy 0x7F 0x7B
+wait 10
+joy 0x7F 0x7F
+wait 60
+text 3-said
+poke nmi_pal 1
+peekw frame_count
+wait 500
+peekw frame_count
+guard

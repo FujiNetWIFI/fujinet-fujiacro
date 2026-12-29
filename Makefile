@@ -72,3 +72,17 @@ $(MSDOS_FNLIB)/fujinet-msdos-$(FUJINET_LIB).lib:
 
 msdos: gen/config.h $(MSDOS_FNLIB)/fujinet-msdos-$(FUJINET_LIB).lib
 	defoogi $(MAKE) -f tools/msdos/build.mk FUJINET_LIB=$(FUJINET_LIB) $(if $(XFLAGS),XFLAGS="$(XFLAGS)") $(if $(B),B=$(B)) $(if $(OUT),OUT=$(OUT))
+
+# The Coleco Adam: z88dk in defoogi unless it is installed. fujinet-lib is a
+# commit of fujinet-lib-experimental built with zsdcc (FujiNet Golf's).
+FNLIB_EXP ?= $(HOME)/Workspace/fujinet-lib-experimental
+FNLIB_ADAM = a29e57f
+.PHONY: adam
+build/fnlib-adam/fujinet-adam.lib:
+	tools/z80/fnlib_adam.sh $(FNLIB_EXP) $(FNLIB_ADAM) build/fnlib-adam
+
+adam: gen/config.h build/fnlib-adam/fujinet-adam.lib
+	@mkdir -p gen/adam
+	python3 tools/adam/mksfx.py src/atari/sound.c gen/adam/snd.inc
+	python3 tools/adam/mkfont.py gen/adam/font.asm
+	tools/z80/z88dk $(MAKE) -f tools/adam/build.mk all scan

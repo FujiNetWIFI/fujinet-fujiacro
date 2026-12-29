@@ -1,0 +1,39 @@
+# looking back through the chat, a key held, with chat arriving meanwhile
+wait 600
+until net_heard 1 1500
+wait 60
+say /start
+ret
+until st 1 1500
+say /help
+ret
+wait 50
+say /help
+ret
+wait 50
+say /help
+ret
+wait 50
+say /help
+ret
+wait 90
+text 0-bottom
+up
+wait 10
+text 1-up
+up
+wait 5
+text 2-top
+until st 2 3000
+wait 60
+text 3-stays
+down
+wait 5
+text 4-bottom
+up
+wait 10
+say hey
+ret
+wait 60
+text 5-said
+guard

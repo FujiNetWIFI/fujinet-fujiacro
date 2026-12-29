@@ -25,6 +25,11 @@ uint8_t plat_rand(void);
 #endif
 #define PLAT_CAPS 0
 #endif
+#ifdef PLAT_IS_ADAM
+#define PLAT_ID   PLAT_ADAM
+#define PLAT_CAPS 0
+#define PLAT_QUITS
+#endif
 #ifdef __MSDOS__
 #define PLAT_ID   PLAT_MSDOS
 #define PLAT_CAPS 0

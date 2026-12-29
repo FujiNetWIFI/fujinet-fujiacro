@@ -9,6 +9,8 @@
 #if defined(_CMOC_VERSION_) && !defined(COCO3)
 #define SCR_COLS   32           /* a CoCo 1/2 */
 #define CHAT_KEEP  60           /* (its memory is what 32K leaves) */
+#elif defined(PLAT_IS_ADAM)
+#define SCR_COLS   32
 #elif defined(__MSDOS__)
 #define SCR_COLS   80
 #define SCR_ROWS   25
