@@ -36,7 +36,12 @@ static uint8_t seats_shown[SEATS * SEAT_REC + 1];
 
 static const char *const phase_word[] = { "Waiting", "Write", "Vote", "Results", "Game over" };
 static const char *const hints[] = {
+#if SCR_COLS >= 60
+    "Chat, or /start to begin a game", "Your phrase for these letters (. first to chat)",
+    "A number votes, anything else is chat", "Chat until the next letters", "Chat, or /start to begin a game",
+#else
     "Chat, or /start", "Your phrase (. to chat)", "Number votes, words chat", "Chat", "Chat, or /start",
+#endif
 };
 
 /* how many of the letters the words typed so far answer */
@@ -87,23 +92,41 @@ static void letters(void)
 
 static void head(void)
 {
-    char b[14], *p = b;
+    char b[16], *p = b;
     uint8_t i, n = 0, secs = st[O_CLOCK];
     scr_open(0, PAL_HEAD);
     if (st[O_NLET])
         letters();
     else
         text(0, 1, INK_TEXT, "FujiAcro");
+#if SCR_COLS >= 80
+    if (st[O_ROUND]) {
+        text(0, 18, INK_TEXT, "Round");
+        numstr(b, st[O_ROUND]);
+        text(0, 24, INK_TEXT, b);
+    }
+    text(0, 28, INK_TEXT, phase_word[st[O_PHASE]]);
+    text(0, 54, INK_TEXT, "First to");
+    numstr(b, st[O_GOAL]);
+    text(0, 63, INK_TEXT, b);
+#else
     text(0, 17, INK_TEXT, phase_word[st[O_PHASE]]);
+#endif
     if (st[O_PHASE] == PH_WRITE || st[O_PHASE] == PH_VOTE) {
         for (i = 0; i < SEATS; ++i)
             if (st[O_SEATS + i * SEAT_REC + S_FLAGS] & SF_CONN)
                 ++n;
         p = numstr(p, st[O_PHASE] == PH_WRITE ? st[O_IN] : st[O_VOTES]);
+#if SCR_COLS >= 80
+        p = add(p, " of ");
+#else
         *p++ = '/';
+#endif
         p = numstr(p, n);
         add(p, st[O_PHASE] == PH_WRITE ? " in" : " voted");
-#if SCR_COLS >= 40
+#if SCR_COLS >= 80
+        text(0, 39, INK_TEXT, b);
+#elif SCR_COLS >= 40
         text(0, 24, INK_TEXT, b);
 #endif
     }
@@ -126,6 +149,55 @@ static void head(void)
     scr_close();
 }
 
+/* the seats taken, the best score first; 0xFF: nothing changed */
+static uint8_t by[SEATS];
+
+static uint8_t ranked(void)
+{
+    uint8_t n = 0, i, j;
+    const uint8_t *r = st + O_SEATS;
+    if (memcmp(seats_shown, r, SEATS * SEAT_REC) == 0 && seats_shown[SEATS * SEAT_REC] == st[O_SEAT])
+        return 0xFF;
+    memcpy(seats_shown, r, SEATS * SEAT_REC);
+    seats_shown[SEATS * SEAT_REC] = st[O_SEAT];
+    for (i = 0; i < SEATS; ++i, r += SEAT_REC) {
+        if (!(r[S_FLAGS] & SF_USED))
+            continue;
+        for (j = n; j && st[O_SEATS + by[j - 1] * SEAT_REC + S_SCORE] < r[S_SCORE]; --j)
+            by[j] = by[j - 1];
+        by[j] = i;
+        ++n;
+    }
+    return n;
+}
+
+#if SIDE
+/* the scores down the side, the best first; a star: that one is done */
+static void scores(void)
+{
+    char b[16];
+    const uint8_t *r;
+    uint8_t n = ranked(), i, k, s;
+    if (n == 0xFF)
+        return;
+    text(1, CHAT_COLS + 2, INK_ME, "Scores");
+    for (i = 0; i < SEATS; ++i) {
+        memset(b, ' ', 14);
+        s = i < n ? by[i] : 0;
+        if (i < n) {
+            r = st + O_SEATS + s * SEAT_REC;
+            if (r[S_FLAGS] & SF_DONE)
+                b[0] = '*';
+            for (k = 0; k < NAME_LEN && r[S_NAME + k]; ++k)
+                b[1 + k] = r[S_NAME + k];
+            k = r[S_SCORE] >= 100 ? 11 : r[S_SCORE] >= 10 ? 12 : 13;
+            numstr(b + k, r[S_SCORE]);
+        }
+        scr_put(3 + i, CHAT_COLS + 2, INK_SEAT + s, b, 11);
+        scr_put(3 + i, CHAT_COLS + 13, s == st[O_SEAT] ? INK_ME : INK_TEXT, b + 11, 3);
+    }
+}
+#else
 /* "NAME 12" of a seat at b; returns its length */
 static uint8_t score_str(uint8_t s, char *b)
 {
@@ -152,21 +224,10 @@ static uint8_t put_score(uint8_t row, uint8_t col, uint8_t s)
 /* the scores, the best first, as many as fit; always ours */
 static void scores(void)
 {
-    uint8_t by[SEATS], n = 0, i, j, s, row = 1, col = 1, len, mine = 0, me = st[O_SEAT], seen = 0;
+    uint8_t n = ranked(), i, s, row = 1, col = 1, len, mine = 0, me = st[O_SEAT], seen = 0;
     char b[14];
-    const uint8_t *r = st + O_SEATS;
-    if (memcmp(seats_shown, r, SEATS * SEAT_REC) == 0 && seats_shown[SEATS * SEAT_REC] == me)
+    if (n == 0xFF)
         return;
-    memcpy(seats_shown, r, SEATS * SEAT_REC);
-    seats_shown[SEATS * SEAT_REC] = me;
-    for (i = 0; i < SEATS; ++i, r += SEAT_REC) {
-        if (!(r[S_FLAGS] & SF_USED))
-            continue;
-        for (j = n; j && st[O_SEATS + by[j - 1] * SEAT_REC + S_SCORE] < r[S_SCORE]; --j)
-            by[j] = by[j - 1];
-        by[j] = i;
-        ++n;
-    }
     if (me < SEATS)
         mine = score_str(me, b);
     scr_open(1, PAL_SCORE);
@@ -192,6 +253,7 @@ static void scores(void)
     while (row < SCORE_ROWS)
         scr_row(++row, PAL_SCORE);
 }
+#endif
 
 /* a row of chat, made (scr_close shows it) */
 static void chat_make(uint8_t row, const struct crow *c)
@@ -289,6 +351,9 @@ void play_reset(void)
 void play_enter(void)
 {
     scr_begin();
+#if SIDE
+    scr_panel(CHAT_COLS);
+#endif
     memset(seats_shown, 0xFF, sizeof(seats_shown));
     shown_turn = st[O_TURN];
     shown_clock = 0;

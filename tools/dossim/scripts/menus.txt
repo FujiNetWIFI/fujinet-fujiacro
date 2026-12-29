@@ -1,0 +1,26 @@
+# no appkeys: the title, a name, the rooms, a room, out again
+wait 60
+wait 60
+text 01-title
+ret
+wait 30
+text 02-name
+say kate
+wait 10
+text 03-named
+ret
+wait 200
+text 04-rooms
+down
+wait 20
+text 05-second
+ret
+until net_heard 0 1 1000
+wait 90
+text 06-room
+esc
+wait 20
+text 07-leave
+esc
+wait 300
+text 08-back

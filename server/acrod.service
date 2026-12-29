@@ -21,6 +21,7 @@ Environment=ACRO_SERVER_URL=tcp://fujinet.online:9917/
 Environment=ACRO_CLIENT_ATARI=tnfs://apps.irata.online/fujiacro/atari/acro.atr
 Environment=ACRO_CLIENT_APPLE2=tnfs://apps.irata.online/fujiacro/apple2/acro.po
 Environment=ACRO_CLIENT_COCO=tnfs://apps.irata.online/fujiacro/coco/acro.dsk
+Environment=ACRO_CLIENT_MSDOS=tnfs://apps.irata.online/fujiacro/msdos/acro.img
 DynamicUser=yes
 Restart=on-failure
 RestartSec=5

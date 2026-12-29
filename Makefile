@@ -60,3 +60,15 @@ _cache/fujinet-lib/coco/fujinet-lib/r2r/coco/libfujinet.coco.a:
 
 coco: gen/config.h _cache/fujinet-lib/coco/fujinet-lib/r2r/coco/libfujinet.coco.a
 	$(MAKE) -f tools/coco/build.mk
+
+# The IBM PC: one program for any PC, PCjr or Tandy 1000, Open Watcom in defoogi.
+MSDOS_FNLIB = _cache/fujinet-lib/$(FUJINET_LIB)-msdos
+.PHONY: msdos
+$(MSDOS_FNLIB)/fujinet-msdos-$(FUJINET_LIB).lib:
+	@mkdir -p $(MSDOS_FNLIB)
+	curl -sSL -o _cache/fujinet-lib/fujinet-lib-msdos-$(FUJINET_LIB).zip \
+	    https://github.com/FujiNetWIFI/fujinet-lib/releases/download/v$(FUJINET_LIB)/fujinet-lib-msdos-$(FUJINET_LIB).zip
+	cd $(MSDOS_FNLIB) && unzip -oq ../fujinet-lib-msdos-$(FUJINET_LIB).zip
+
+msdos: gen/config.h $(MSDOS_FNLIB)/fujinet-msdos-$(FUJINET_LIB).lib
+	defoogi $(MAKE) -f tools/msdos/build.mk FUJINET_LIB=$(FUJINET_LIB) $(if $(XFLAGS),XFLAGS="$(XFLAGS)") $(if $(B),B=$(B)) $(if $(OUT),OUT=$(OUT))

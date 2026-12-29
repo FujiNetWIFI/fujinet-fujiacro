@@ -17,9 +17,16 @@
 #ifdef COCO3
 #define TXT_TITLE  "CLEAR: colors for the other monitor"
 #endif
+#elif defined(__MSDOS__)
+#define TXT_ESC    "ESC"
+#define TXT_RETURN "ENTER"
+#define TXT_QUIT   "ESC goes to the FujiNet lobby"
 #else
 #define TXT_ESC    "ESC"
 #define TXT_RETURN "RETURN"
+#endif
+#ifndef TXT_QUIT
+#define TXT_QUIT   TXT_ESC " quits"
 #endif
 #ifdef __APPLE2__
 #define TXT_PICK   "Arrows, then " TXT_RETURN

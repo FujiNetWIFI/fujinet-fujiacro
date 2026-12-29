@@ -85,7 +85,7 @@ void title(void)
     centre(22, INK_HINT, TXT_TITLE);
 #endif
 #ifdef PLAT_QUITS
-    centre(22, INK_TEXT, TXT_ESC " quits");
+    centre(22, INK_TEXT, TXT_QUIT);
 #endif
     scr_show();
     while ((r = key()) == KEY_NONE)
@@ -133,7 +133,7 @@ void name_entry(void)
 #define HERE_COL 13
 #define HERE_GAP " "
 #else
-#define ROOM_COL 2
+#define ROOM_COL (SCR_COLS >= 80 ? 20 : 2)
 #define HERE_COL 14
 #define HERE_GAP "  "
 #endif

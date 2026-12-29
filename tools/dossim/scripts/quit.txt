@@ -1,0 +1,8 @@
+# no appkeys: ESC at the title, off to the lobby (ALIAS=ec.tnfs.io and a TNFS
+# server in EXTRA), or DOS when there is none
+wait 60
+wait 60
+esc
+passes 1200 passes.csv inp_passes
+snap 1-gone
+passes 30 passes.csv inp_passes

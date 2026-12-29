@@ -1,0 +1,11 @@
+# the lobby's room, but nobody at that address; then the default server, neither
+wait 60
+wait 300
+text 1
+wait 600
+text 2
+ret
+wait 600
+text 3
+wait 1500
+text 4

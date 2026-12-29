@@ -40,12 +40,24 @@ in black and white, or the CoCo 3's own 40 columns in color.
 Keys: SHIFT makes capitals, the left arrow deletes, up and down look back through the chat, BREAK
 is as Esc on the Atari; CLEAR on a CoCo 3 changes between the RGB and composite monitor's colors.
 
+## The MS-DOS client
+
+`make msdos SERVER=host:9917` makes `r2r/msdos/acro.img`, a 360K disk with `ACRO.EXE` for any PC,
+PCjr or Tandy 1000 with FUJINET.SYS or the FujiNet card (Open Watcom, in the `defoogi` container):
+80 columns in color on a CGA, EGA or VGA, in black and white on a monochrome card or after
+`MODE BW80`.
+
+Keys: Backspace, Del or the left arrow deletes, up, down and the page keys look back through the
+chat, Esc is as on the Atari and goes to the FujiNet lobby at the title.
+
 `src/` is shared by the clients to come (`net.c` the link, `play.c` the game's screen,
 `menus.c`, `appkey.c`); `src/atari/` is the machine: `scr.c` and `dsp.s` the text screen,
 `input.c` the keyboard, `nstream.s` FujiNet's netstream, `snd.s` the sounds. `src/apple2/`
 is the same for the Apple II, with `lowlevel.s` its clock and `nstrans.c` the link over SmartPort.
 `src/coco/` has a screen for each (`scr2.c`, `scr3.c`), `plat.c` the clock and the keyboard's scan,
 `snda.asm` the sounds, `nstrans.c` the link over DriveWire, `launch.asm` the program that picks.
+`src/msdos/` has `scr.c` and `scra.asm` for the screen, `timer.asm` the clock, `spk.c` the speaker,
+`nstrans.c` the link over FUJINET.SYS's serial port or INT F5h.
 
 Tests: `tools/atarisim/rig.sh SCRIPT OUTDIR` plays a script live against a private server and
 fujinet-pc, on a cycle-exact emulator (`make -C tools/atarisim lib asim`) or FujiNet Go Atari
@@ -55,10 +67,14 @@ land, `badlink.py` is a line that is cut and garbled.
 `tools/a2rig/` is the same for the Apple II, on the core and FujiNet of a built
 fujinet-go-apple2-desktop (`make -C tools/a2rig`); its `text` command writes the screen as text.
 `tools/cocosim/` is the same for the CoCo, on MAME (`MACHINE=coco2b`, `coco3` or `coco3p`) and
-fujinet-pc-coco. `tools/atarisim/runs.sh` runs several scripts of any of the three at once.
+fujinet-pc-coco. `tools/atarisim/runs.sh` runs several scripts of any of the four at once.
+`tools/dossim/` is the same for MS-DOS, on MAME (`VER=cga`, `vga`, `ega`, `mda` or `jr`) and
+fujinet-pc-rs232; `86box.sh` and `isa.sh` time a build that plays by itself (`XFLAGS=-DBENCH`) on a
+PC of the right speed, over the serial port and over the card's ROM.
 
 ## Where it runs
 
 The server is `acrod.service` on fujinet.online:9917 (`server/acrod.service`, `server/install.sh`);
-the disks are `atari/acro.atr`, `apple2/acro.po` and `coco/acro.dsk` under `tnfs://apps.irata.online/fujiacro/`, built with
+the disks are `atari/acro.atr`, `apple2/acro.po`, `coco/acro.dsk` and
+`msdos/acro.img` under `tnfs://apps.irata.online/fujiacro/`, built with
 `SERVER=fujinet.online:9917`.

@@ -25,6 +25,11 @@ uint8_t plat_rand(void);
 #endif
 #define PLAT_CAPS 0
 #endif
+#ifdef __MSDOS__
+#define PLAT_ID   PLAT_MSDOS
+#define PLAT_CAPS 0
+#define PLAT_QUITS
+#endif
 #ifdef __APPLE2__
 #define PLAT_ID   PLAT_APPLE2
 extern uint8_t plat_caps;       /* a II+ has no small letters */

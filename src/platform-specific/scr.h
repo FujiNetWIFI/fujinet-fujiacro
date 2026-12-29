@@ -9,16 +9,26 @@
 #if defined(_CMOC_VERSION_) && !defined(COCO3)
 #define SCR_COLS   32           /* a CoCo 1/2 */
 #define CHAT_KEEP  60           /* (its memory is what 32K leaves) */
+#elif defined(__MSDOS__)
+#define SCR_COLS   80
+#define SCR_ROWS   25
+#define SIDE       18           /* columns of a panel at the right, with the scores */
+#define SCORE_ROWS 0
 #else
 #define SCR_COLS   40
 #endif
+#ifndef SCR_ROWS
 #define SCR_ROWS   24
+#endif
+#ifndef SIDE
+#define SIDE       0
 #define SCORE_ROWS 2            /* rows of scores under the letters */
+#endif
 #ifndef CHAT_KEEP
 #define CHAT_KEEP  120          /* rows of chat kept to look back at */
 #endif
 #define CHAT_HIST  60           /* ...and asked for on joining */
-#define CHAT_COLS  SCR_COLS
+#define CHAT_COLS  (SCR_COLS - SIDE)
 #define CHAT_TOP   (1 + SCORE_ROWS)
 #define CHAT_ROWS  (SCR_ROWS - 2 - SCORE_ROWS)
 #define INPUT_ROW  (SCR_ROWS - 1)
@@ -41,6 +51,9 @@ void scr_put(uint8_t row, uint8_t col, uint8_t ink, const char *s, uint8_t n);
 void scr_open(uint8_t row, uint8_t pal);
 void scr_close(void);
 void scr_up(uint8_t row, uint8_t n);            /* rows row+1.. move up one, with their kinds */
+#if SIDE
+void scr_panel(uint8_t col);                    /* the chat's rows end at col, a line down it (till scr_begin) */
+#endif
 void scr_show(void);                            /* on, from the next frame */
 
 #endif
