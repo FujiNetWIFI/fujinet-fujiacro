@@ -1,0 +1,11 @@
+# nobody at the lobby's address, nor at our own
+wait 400
+text
+wait 600
+snap nobody
+key E
+wait 600
+text
+key E
+wait 60
+text

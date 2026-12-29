@@ -1,0 +1,33 @@
+# the controller as the ROM reads it itself: keys in jzIntv's window
+# (JZDISPLAY). Its numeric pad lies over the Intellivision's by place: 8 is
+# the 2, 9 the 3, 2 the 8, 3 the 9, 0 CLEAR, the period 0.
+until ENTER 1500
+xkey KP_4
+xkey KP_9
+wait 4
+snap he
+xkey Down
+wait 4
+snap down
+xkey Right
+xkey KP_2
+xkey KP_4
+xkey KP_9
+xkey KP_Decimal
+xkey Shift_R
+xkey KP_8
+xkey KP_8
+wait 4
+snap abc
+xkey KP_0
+wait 4
+snap clear
+xkey KP_Enter
+wait 40
+snap sent
+xkey Up 8
+xkey Control_R
+xkey Control_R
+xkey KP_Enter
+until Write 600
+snap started

@@ -1,0 +1,24 @@
+until ENTER 1200
+snap joined
+key E
+think 0
+wait 60
+snap sent
+until Vote 2400
+wait 120
+snap vote
+key 2
+wait 6
+snap typed2
+key E
+wait 60
+snap voted
+until Results 2000
+wait 60
+snap results
+until Write 1200
+wait 30
+snap second
+stack
+squares
+vars ed_mode net_resyncs net_resent #row_n #row_top

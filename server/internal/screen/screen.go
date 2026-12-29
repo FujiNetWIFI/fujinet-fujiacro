@@ -202,8 +202,15 @@ func (s Screen) head(sh Shape, c *client.Client, typed string) {
 		s.put(0, 17, Head, 0, fmt.Sprintf("%-7s%s", word, strings.Replace(in, " of ", "/", 1)))
 	case sh.Cols >= 32:
 		s.put(0, 17, Head, 0, word)
-	case sh.Cols >= 20:
-		s.put(0, 8, Head, 0, word)
+	case sh.Cols >= 20: // (a gap after our name; and the last word must miss the clock)
+		x := 8
+		if let == "" {
+			x = 10
+		}
+		if c.Phase() == proto.PhOver {
+			word = "Over"
+		}
+		s.put(0, x, Head, 0, word)
 	}
 }
 

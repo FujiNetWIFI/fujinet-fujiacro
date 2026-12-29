@@ -1,0 +1,22 @@
+# the ECS's keyboard as the ROM scans it (JZDISPLAY, ECS=1)
+until ENTER 1500
+xtype hello. you;0918
+wait 4
+snap typed
+xkey LEFT
+xkey LEFT
+xkey LEFT
+wait 4
+snap less
+xkey RTN
+wait 40
+snap sent
+xtype qwertyuiopasdfghjklzxcvbnm,234567
+wait 4
+snap all
+xkey ESC
+wait 4
+snap empty
+xkey RTN
+until Write 600
+snap started

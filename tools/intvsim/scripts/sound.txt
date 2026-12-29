@@ -1,0 +1,9 @@
+# JZAUDIO: a game's sounds, then none
+until ENTER 1200
+key E
+think 0
+until Vote 1200
+wait 60
+btn R
+wait 300
+squares

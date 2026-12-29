@@ -82,6 +82,19 @@ Keys: BACK SPACE, DELETE or the keypad's 4 deletes, its 8 and 2 (the arrows) loo
 ESC is as on the Atari and goes back to CP/M or HDOS at the title. f1 turns the bell off and on, f5 or
 ERASE draws the screen again.
 
+## The Intellivision client
+
+`make intv SERVER=host:9917` makes `r2r/intv/acro.rom` for the FujiNet cartridge: 20 columns. It is the
+client again in IntyBASIC 1.5 and CP1610 assembly; it wants IntyBASIC's source beside this folder
+(`IB_SRC`) and `as1600`.
+
+On the keypad: T9, a key a letter, and the row under the line shows the words the keys can mean. While you
+write a phrase it offers words that begin with the letter you need. The disc goes through them (down, up),
+and to the right takes the whole word. 0 is a space, 1 the punctuation, CLEAR deletes (twice on an empty
+line: leave), ENTER sends. The top or lower left button goes on to abc (a letter by pressing its key again)
+and 123; a vote turns 123 on by itself. The disc looks back through the chat, the lower right button turns
+the sound off. With an ECS its keyboard types too: the left arrow deletes, ESC leaves.
+
 `src/` is shared by the clients to come (`net.c` the link, `play.c` the game's screen,
 `menus.c`, `appkey.c`); `src/atari/` is the machine: `scr.c` and `dsp.s` the text screen,
 `input.c` the keyboard, `nstream.s` FujiNet's netstream, `snd.s` the sounds. `src/apple2/`
@@ -98,6 +111,8 @@ card's mailbox.
 `src/h89/` has `scr.c`, `h19.c` and `h19row.asm` for the screen (only what differs goes down the
 terminal's line), `h89io.asm` the console and the clock, `fbport.c`, `nstrans.c` and `nsfast.asm` the link
 through the card's port, `tpa.asm` HDOS's memory check.
+`src/intv/` is its own program: `net.bas`, `play.bas` and `menus.bas` as the C files, `edit.bas` the typing,
+`t9.asm` the dictionary's search (`tools/intv/words.txt`, packed by `mkdict.py`), `memory.bas` where all is.
 
 Tests: `tools/atarisim/rig.sh SCRIPT OUTDIR` plays a script live against a private server and
 fujinet-pc, on a cycle-exact emulator (`make -C tools/atarisim lib asim`) or FujiNet Go Atari
@@ -120,10 +135,14 @@ holds every cell of the screen to what the program meant.
 `tools/h89sim/` is the same for the H89 (`H89_OS=hdos`, `FN0=1`), on a copy of the core of
 fujinet-go-h89-desktop whose card and console port keep a real one's time (`pace/`; `STOCK=1`: the
 desktop's own).
+`tools/intvsim/` is the same for the Intellivision (`ECS=1`, `PAL=1`, `LOBBY=1` from the Lobby's ROM), on
+jzIntv and fujinet-pc-rs232 (`make -C src/intv rig`); its `check` holds the screen to the one
+`server/cmd/acrotap` makes from the same bytes.
 
 ## Where it runs
 
 The server is `acrod.service` on fujinet.online:9917 (`server/acrod.service`, `server/install.sh`);
 the disks are `atari/acro.atr`, `apple2/acro.po`, `coco/acro.dsk`,
-`msdos/acro.img`, `adam/acro.ddp`, `zxspectrum/acro.tap`, `h89/acro.h8d` and `h89-hdos/acro.h8d` under `tnfs://apps.irata.online/fujiacro/`, built with
+`msdos/acro.img`, `adam/acro.ddp`, `zxspectrum/acro.tap`, `h89/acro.h8d`,
+`h89-hdos/acro.h8d` and `intv/acro.rom` under `tnfs://apps.irata.online/fujiacro/`, built with
 `SERVER=fujinet.online:9917`.

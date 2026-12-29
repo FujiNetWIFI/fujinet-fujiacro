@@ -1,0 +1,17 @@
+# a full room: nine terminals (EXTRA) beside us
+until ENTER 1500
+wait 100
+snap room
+key E
+until Write 600
+think 0
+wait 30
+snap in
+check 800
+prof PLAY_DRAW INPUT_TAKE 500
+prof NET_POLL PLAY_PASS 500
+check 600
+snap late
+vars NET_RESYNCS NET_RESENT ROW_N
+stack
+squares

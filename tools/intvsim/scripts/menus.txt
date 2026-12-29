@@ -1,0 +1,42 @@
+# no lobby keys: title, name, rooms; CLEAR twice leaves
+until ENTER 1200
+snap title
+key E
+until call 600
+say q7kim
+key 1
+wait 60
+key C
+snap name
+key E
+until 0/ 900
+wait 30
+snap rooms
+disc S
+wait 5
+snap rooms2
+disc S
+disc S
+disc N
+btn R
+wait 10
+btn R
+key E
+until > 1200
+wait 60
+snap in
+key C
+wait 10
+snap leaving
+wait 200
+snap stayed
+key C
+wait 10
+key C
+until rooms 900
+until 0/ 900
+snap back
+peek 84D0 9
+peek 84D9 9
+stack
+squares

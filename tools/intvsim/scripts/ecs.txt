@@ -1,0 +1,38 @@
+until ENTER 1200
+wait 60
+snap joined
+peek 28 4
+type hi there[SPACE]you
+snap typed
+type [LEFT][LEFT][LEFT]all.
+snap fixed
+type [RTN]
+wait 40
+snap sent
+type Hey, isn't it (1/2)?[RTN]
+wait 40
+snap shifts
+type [RTN]
+until Write 1200
+wait 20
+type .off topic[RTN]
+wait 40
+snap offtopic
+until Vote 2400
+wait 60
+type 1
+snap one
+type [RTN]
+wait 60
+snap voted
+type abc[ESC]
+wait 5
+snap esc1
+type [ESC]
+wait 5
+snap esc2
+type [ESC]
+until rooms 900
+snap left
+stack
+squares

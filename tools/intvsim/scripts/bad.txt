@@ -1,0 +1,17 @@
+# VIA badlink.py's port: the link cut twice, garbled bytes throughout
+until ENTER 1500
+key E
+think 0
+wait 60
+snap in
+until Vote 2000
+wait 200
+key 2
+key E
+wait 60
+snap voted
+check 1500
+snap end
+vars NET_RESYNCS NET_RESENT ROW_N
+stack
+squares

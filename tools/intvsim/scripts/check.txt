@@ -1,0 +1,14 @@
+# a game with the screen held to the server's own model of it
+until ENTER 1200
+check 60
+key E
+think 0
+check 700
+until Vote 900
+wait 20
+check 160
+key 2
+key E
+check 900
+squares
+stack

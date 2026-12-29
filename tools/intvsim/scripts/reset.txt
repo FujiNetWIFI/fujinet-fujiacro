@@ -1,0 +1,18 @@
+# RESET in the middle of a game: back in our seat
+until ENTER 1200
+key E
+think 0
+wait 60
+snap before
+reset
+until Write 1500
+wait 60
+snap after
+until Vote 2000
+wait 30
+key 1
+key E
+wait 60
+snap voted
+stack
+squares

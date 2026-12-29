@@ -1,0 +1,39 @@
+# three whole rounds against bots, answering on the keypad
+until ENTER 1200
+key E
+think 5
+wait 20
+snap r1
+t9 good luck
+key E
+wait 30
+snap chat
+until Vote 2400
+wait 100
+disc N
+wait 3
+snap look
+disc S
+key 1
+key E
+wait 40
+snap voted1
+until Results 1500
+wait 200
+until Write 1500
+think
+until Vote 2400
+wait 40
+key 3
+key E
+wait 30
+snap voted2
+until Results 1500
+wait 100
+snap res2
+prof PLAY_DRAW FRAME_WAIT 1500
+until Vote 2400
+snap last
+stack
+squares
+vars NET_RESYNCS NET_RESENT ROW_N ROW_TOP

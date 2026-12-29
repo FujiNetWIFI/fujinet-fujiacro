@@ -1,0 +1,14 @@
+# the color stack's registers through a game
+until ENTER 1200
+stack4 20
+key E
+think 0
+stack4 700
+key 2
+key E
+stack4 400
+snap a
+stack4 700
+peek 347 1
+where
+squares

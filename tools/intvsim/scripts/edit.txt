@@ -1,0 +1,69 @@
+# the keypad: choosing words, abc, digits, long lines, looking back
+until ENTER 1200
+key 4
+key 3
+snap he
+disc S
+snap down1
+disc S
+snap down2
+disc N
+snap up1
+disc E
+snap taken
+key 8
+key 4
+key 3
+key 7
+key 3
+wait 4
+snap there
+key 1
+key 1
+key 1
+snap punct
+wait 60
+btn T
+say kazoo
+wait 60
+snap abc
+btn L
+key 4
+key 2
+snap digits
+key C
+key C
+key C
+btn T
+t9 the quick brown fox jumps over the lazy dogs and more
+snap long
+key 9
+key 9
+key 9
+key 9
+key 9
+key 9
+snap bad
+hold 88 200
+snap cleared
+t9 hello
+key E
+wait 40
+disc N
+wait 5
+snap up
+disc N 90
+snap top
+disc S
+snap down
+t9 yes
+key E
+wait 40
+snap bottom
+t9 i see
+key E
+wait 40
+snap isee
+prof PLAY_DRAW FRAME_WAIT 600
+stack
+squares

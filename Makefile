@@ -115,3 +115,8 @@ h89: gen/config.h build/fnlib-h89/fujinet-h89.lib
 
 h89-boot: h89
 	tools/h89/mkboot.sh r2r/h89-cpm/acro.com r2r/h89-cpm/acro-boot.h8d
+
+# The Intellivision: IntyBASIC (built from its source, IB_SRC) and as1600.
+.PHONY: intv
+intv: gen/config.h
+	$(MAKE) -C src/intv
