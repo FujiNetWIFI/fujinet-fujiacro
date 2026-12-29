@@ -1,0 +1,58 @@
+# a whole game in dev1, against bots: every phase, a name and room from the appkeys
+poke @inp_passes 0
+poke @net_heard 0
+untilne @inp_passes 0 2400
+untilne @net_heard 0 3000
+wait 120
+text 01-wait
+type hello all
+ret
+wait 90
+text 02-hello
+type /start
+ret
+until @st 1 1200
+wait 60
+text 03-write
+type wrong words here
+text 04-typing
+ret
+wait 90
+text 05-refused
+type .talk while writing
+ret
+wait 60
+answer @st
+wait 90
+text 06-answered
+until @st 2 3000
+wait 60
+text 07-vote
+type 1
+ret
+wait 90
+type 2
+ret
+wait 60
+type what a round
+ret
+wait 90
+text 08-voted
+until @st 3 3000
+wait 200
+text 09-result
+until @st 1 3000
+wait 30
+answer @st
+text 10-round2
+until @st 2 3000
+type 1
+ret
+wait 60
+type 2
+ret
+until @st 4 30000
+wait 120
+text 11-over
+peek @net_resyncs 1
+peek @net_resent 1

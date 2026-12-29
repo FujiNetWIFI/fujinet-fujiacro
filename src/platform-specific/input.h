@@ -13,6 +13,11 @@
 
 #define TXT_ESC    "ESC"
 #define TXT_RETURN "RETURN"
+#ifdef __APPLE2__
+#define TXT_PICK   "Arrows, then " TXT_RETURN
+#else
+#define TXT_PICK   "Up and down, then " TXT_RETURN
+#endif
 
 void input_init(void);
 void input_poll(void);          /* once a frame: what was typed goes in a queue */

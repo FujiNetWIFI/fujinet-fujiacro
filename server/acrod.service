@@ -19,6 +19,7 @@ Environment=ACRO_LOBBY=prod
 Environment=ACRO_REGION=us
 Environment=ACRO_SERVER_URL=tcp://fujinet.online:9917/
 Environment=ACRO_CLIENT_ATARI=tnfs://apps.irata.online/fujiacro/atari/acro.atr
+Environment=ACRO_CLIENT_APPLE2=tnfs://apps.irata.online/fujiacro/apple2/acro.po
 DynamicUser=yes
 Restart=on-failure
 RestartSec=5

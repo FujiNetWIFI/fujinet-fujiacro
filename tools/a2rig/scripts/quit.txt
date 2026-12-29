@@ -1,0 +1,8 @@
+# NAME= ROOM=: ESC at the title goes back to ProDOS
+poke @inp_passes 0
+untilne @inp_passes 0 2400
+wait 60
+text 1-title
+esc
+wait 240
+text 2-prodos

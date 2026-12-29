@@ -17,5 +17,11 @@ uint8_t plat_rand(void);
 #define PLAT_ID   PLAT_ATARI
 #define PLAT_CAPS 0
 #endif
+#ifdef __APPLE2__
+#define PLAT_ID   PLAT_APPLE2
+extern uint8_t plat_caps;       /* a II+ has no small letters */
+#define PLAT_CAPS plat_caps
+#define PLAT_QUITS              /* there is a system to go back to: ESC at the title */
+#endif
 
 #endif

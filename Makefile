@@ -32,3 +32,18 @@ _cache/atari/picoboot.bin:
 
 atari: gen/config.h _cache/fujinet-lib/$(FUJINET_LIB)-atari/fujinet-atari-$(FUJINET_LIB).lib _cache/atari/picoboot.bin
 	defoogi make -f tools/atari/build.mk FUJINET_LIB=$(FUJINET_LIB)
+
+.PHONY: apple2
+_cache/fujinet-lib/$(FUJINET_LIB)-apple2/fujinet-apple2-$(FUJINET_LIB).lib:
+	@mkdir -p _cache/fujinet-lib/$(FUJINET_LIB)-apple2
+	curl -L -o _cache/fujinet-lib/apple2.zip https://github.com/FujiNetWIFI/fujinet-lib/releases/download/v$(FUJINET_LIB)/fujinet-lib-apple2-$(FUJINET_LIB).zip
+	cd _cache/fujinet-lib/$(FUJINET_LIB)-apple2 && unzip -o ../apple2.zip
+
+_cache/apple2/PRODOS8-2.4.3.po:
+	@mkdir -p _cache/apple2
+	curl -L -o $@ https://releases.prodos8.com/ProDOS_2_4_3.po
+
+apple2: gen/config.h _cache/fujinet-lib/$(FUJINET_LIB)-apple2/fujinet-apple2-$(FUJINET_LIB).lib _cache/apple2/PRODOS8-2.4.3.po
+	@mkdir -p gen/apple2
+	python3 tools/apple2/mksfx.py src/atari/sound.c gen/apple2/sfx.s
+	defoogi make -f tools/apple2/build.mk FUJINET_LIB=$(FUJINET_LIB)

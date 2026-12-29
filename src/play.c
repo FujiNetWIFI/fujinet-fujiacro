@@ -191,13 +191,13 @@ static void scores(void)
         scr_row(++row, PAL_SCORE);
 }
 
-static void chat_draw(uint8_t row, const struct crow *c)
+/* a row of chat, made (scr_close shows it) */
+static void chat_make(uint8_t row, const struct crow *c)
 {
     scr_open(row, c->style);
     if (c->lead)
         scr_put(row, 0, c->style == ST_ENTRY ? INK_NUMBER : c->seat < SEATS ? INK_SEAT + c->seat : INK_TEXT, c->s, c->lead);
     scr_put(row, c->lead, INK_TEXT, c->s + c->lead, c->n - c->lead);
-    scr_close();
 }
 
 static void more(void)
@@ -216,7 +216,8 @@ static void chat_all(void)
         if (left) {
             --left;
             at = at ? at - 1 : CHAT_KEEP - 1;
-            chat_draw(CHAT_TOP + r, chat + at);
+            chat_make(CHAT_TOP + r, chat + at);
+            scr_close();
         } else
             scr_row(CHAT_TOP + r, PAL_CHAT);
     }
@@ -246,8 +247,9 @@ void play_row(const uint8_t *p, uint8_t n)
         else
             chat_all();
     } else {
+        chat_make(CHAT_TOP + CHAT_ROWS - 1, c);
         scr_up(CHAT_TOP, CHAT_ROWS);
-        chat_draw(CHAT_TOP + CHAT_ROWS - 1, c);
+        scr_close();
     }
     if (c->lead && c->style == ST_CHAT)
         snd_cue(SND_TALK);

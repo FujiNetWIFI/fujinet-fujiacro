@@ -1,0 +1,46 @@
+# a II+ (A2MACHINE="Apple ][+" NODISK2=1 NOMOCK=1): PR#7 at BASIC, then game.txt
+wait 240
+type PR#7
+ret
+poke @inp_passes 0
+poke @net_heard 0
+untilne @inp_passes 0 2400
+untilne @net_heard 0 3000
+wait 120
+text 01-wait
+type hello all
+ret
+wait 90
+text 02-hello
+type /start
+ret
+until @st 1 1200
+wait 60
+text 03-write
+type wrong words here
+text 04-typing
+ret
+wait 90
+text 05-refused
+type .talk while writing
+ret
+wait 60
+answer @st
+wait 90
+text 06-answered
+until @st 2 3000
+wait 60
+text 07-vote
+type 1
+ret
+wait 90
+type 2
+ret
+wait 60
+type what a round
+ret
+wait 90
+text 08-voted
+until @st 3 3000
+wait 200
+text 09-result

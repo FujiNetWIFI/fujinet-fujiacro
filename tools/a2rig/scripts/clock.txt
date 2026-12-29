@@ -1,0 +1,16 @@
+# a II+ (as iiplus.txt): it counts its own passes; 600 frames of the
+# display should be about 600 of its own, waiting and then typing
+wait 240
+type PR#7
+ret
+wait 700
+peek @frame_count 2
+wait 600
+peek @frame_count 2
+hold 2
+type .the quick brown fox jumps over the lazy dog and runs off
+wait 20
+text 1-typed
+ret
+wait 60
+text 2-said

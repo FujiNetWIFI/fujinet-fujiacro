@@ -6,3 +6,4 @@ gen/
 tools/atarisim/asim
 tools/atarisim/gorun
 *.o
+tools/a2rig/a2rig

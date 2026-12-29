@@ -1,0 +1,31 @@
+# (ROOM on badlink.py's port) the link cut in the middle, garbled bytes throughout
+poke @inp_passes 0
+poke @net_heard 0
+untilne @inp_passes 0 2400
+untilne @net_heard 0 1500
+wait 60
+type /start
+ret
+until @st 1 1500
+answer @st
+wait 60
+text 1-in
+until @st 2 3000
+type 2
+ret
+wait 60
+type 1
+ret
+wait 60
+text 2-voted
+until @st 3 3000
+wait 200
+text 3-result
+until @st 1 3000
+wait 60
+answer @st
+until @st 2 3000
+wait 60
+text 4-vote2
+peek @net_resyncs 1
+peek @net_resent 1

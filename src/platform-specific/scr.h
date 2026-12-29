@@ -6,7 +6,7 @@
 
 #include <stdint.h>
 
-#ifdef __ATARI__
+#if defined(__ATARI__) || defined(__APPLE2__)
 #define SCR_COLS   40
 #define SCR_ROWS   24
 #define SCORE_ROWS 2            /* rows of scores under the letters */
@@ -31,7 +31,8 @@ void scr_begin(void);                           /* clear, all rows PAL_CHAT; off
 void scr_row(uint8_t row, uint8_t pal);         /* a row's kind; it is cleared */
 void scr_put(uint8_t row, uint8_t col, uint8_t ink, const char *s, uint8_t n);
 /* Between scr_open and scr_close the row is made out of sight, and shown whole:
- * one that is drawn again and again never blinks. */
+ * one that is drawn again and again never blinks. (scr_up
+ * may come between the two.) */
 void scr_open(uint8_t row, uint8_t pal);
 void scr_close(void);
 void scr_up(uint8_t row, uint8_t n);            /* rows row+1.. move up one, with their kinds */

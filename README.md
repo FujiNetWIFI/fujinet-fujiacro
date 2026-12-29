@@ -23,18 +23,29 @@ needs the `defoogi` container). The server's address is remembered in `gen/serve
 Keys: Return sends, Back Space deletes, Esc clears the line (twice on an empty one: leave the
 room). Control-up and Control-down, or the joystick, look back through the chat.
 
+## The Apple II client
+
+`make apple2 SERVER=host:9917` makes `r2r/apple2/acro.po`, a ProDOS disk for any Apple II with
+64K. A II or II+ shows capitals only; with no Mockingboard the sounds are the speaker's.
+
+Keys: the left arrow or DELETE deletes, the up and down arrows (Control-K and Control-J on a II+)
+look back through the chat, Esc is as on the Atari and quits at the title.
+
 `src/` is shared by the clients to come (`net.c` the link, `play.c` the game's screen,
 `menus.c`, `appkey.c`); `src/atari/` is the machine: `scr.c` and `dsp.s` the text screen,
-`input.c` the keyboard, `nstream.s` FujiNet's netstream, `snd.s` the sounds.
+`input.c` the keyboard, `nstream.s` FujiNet's netstream, `snd.s` the sounds. `src/apple2/`
+is the same for the Apple II, with `lowlevel.s` its clock and `nstrans.c` the link over SmartPort.
 
 Tests: `tools/atarisim/rig.sh SCRIPT OUTDIR` plays a script live against a private server and
 fujinet-pc, on a cycle-exact emulator (`make -C tools/atarisim lib asim`) or FujiNet Go Atari
 800's core (`GO=1`, `make -C tools/atarisim gorun`). `text.py` prints the screens it saved,
 `topng.py` makes pictures of them, `dlicheck.py -log` checks where the display's interrupts
 land, `badlink.py` is a line that is cut and garbled.
+`tools/a2rig/` is the same for the Apple II, on the core and FujiNet of a built
+fujinet-go-apple2-desktop (`make -C tools/a2rig`); its `text` command writes the screen as text.
 
 ## Where it runs
 
 The server is `acrod.service` on fujinet.online:9917 (`server/acrod.service`, `server/install.sh`);
-the Atari disk is `tnfs://apps.irata.online/fujiacro/atari/acro.atr`, built with
+the disks are `atari/acro.atr` and `apple2/acro.po` under `tnfs://apps.irata.online/fujiacro/`, built with
 `SERVER=fujinet.online:9917`.

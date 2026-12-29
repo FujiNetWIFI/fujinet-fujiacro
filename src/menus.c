@@ -81,9 +81,16 @@ void title(void)
     centre(16, INK_TEXT, "Talk about it all the while.");
     scr_row(20, PAL_HILITE);
     centre(20, INK_TEXT, "Press " TXT_RETURN);
+#ifdef PLAT_QUITS
+    centre(22, INK_TEXT, TXT_ESC " quits");
+#endif
     scr_show();
-    while (key() == KEY_NONE)
+    while ((r = key()) == KEY_NONE)
         ;
+#ifdef PLAT_QUITS
+    if (r == KEY_ESC)
+        plat_quit();
+#endif
     snd_cue(SND_DEAL);
 }
 
@@ -129,7 +136,7 @@ uint8_t room_list(void)
     scr_row(1, PAL_TITLE);
     centre(1, INK_TEXT, "FujiAcro: the rooms");
     text(4, 2, INK_HINT, "Room          Here");
-    centre(18, INK_TEXT, "Up and down, then " TXT_RETURN);
+    centre(18, INK_TEXT, TXT_PICK);
     centre(19, INK_TEXT, TXT_ESC " goes back");
     scr_show();
     for (;;) {
@@ -160,7 +167,7 @@ uint8_t room_list(void)
                 srv_table[k] = 0;
                 return 1;
             }
-            if (k == KEY_UP && cur)
+            if ((k == KEY_UP || k == KEY_BACK) && cur)
                 --cur;
             if (k == KEY_DOWN && cur + 1 < n)
                 ++cur;

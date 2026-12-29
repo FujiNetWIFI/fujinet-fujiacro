@@ -1,0 +1,13 @@
+# the sounds: a line said, then the deal (NOMOCK=1: the speaker's)
+poke @inp_passes 0
+poke @net_heard 0
+untilne @inp_passes 0 2400
+untilne @net_heard 0 1500
+wait 60
+wav 60 quiet.wav
+type hey
+poke @inp_hook_key 13
+wav 90 talk.wav
+type /start
+poke @inp_hook_key 13
+wav 120 deal.wav
