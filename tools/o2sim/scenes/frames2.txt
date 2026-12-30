@@ -1,0 +1,8 @@
+# every frame of scrolling through a long chat, for tools/o2sim/torn.py
+until ST_PHASE 0 900
+wait 90
+key ENT
+until ST_PHASE 2 1600
+burst come 120
+burststick up 240 up
+burststick down 240 down

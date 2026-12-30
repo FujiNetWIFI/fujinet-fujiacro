@@ -120,3 +120,8 @@ h89-boot: h89
 .PHONY: intv
 intv: gen/config.h
 	$(MAKE) -C src/intv
+
+# The Odyssey 2: Macroassembler AS (ASL, P2BIN).
+.PHONY: o2
+o2: gen/config.h
+	DEFSRV="$$(cat gen/server)" src/o2/build.sh

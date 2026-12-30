@@ -41,6 +41,7 @@ const (
 	HelloWatch = 1
 
 	CapUpper = 1 // capitals only: the server folds the text
+	CapFew   = 2 // no letters but A-Z 0-9 and . : ? + - * / = $ : it folds the rest
 )
 
 // platforms, for the logs
@@ -67,6 +68,7 @@ const (
 	SCCredit = 'C'
 	SCPing   = 'P'
 	SCBye    = 'B'
+	SCRows   = 'G'
 
 	CreditQuiet = 1
 )
@@ -89,6 +91,7 @@ const (
 	LineHdr = 5
 
 	LineRestart = 0x80 // in the style: the count of rows begins again here
+	LineAgain   = 0x40 // an old row, asked for (SCRows): not the next one
 )
 
 // a line's style
@@ -114,6 +117,7 @@ const (
 	ActStart = 2
 	ActList  = 3 // the entries again, to me alone
 	ActLeave = 4
+	ActScore = 5 // everyone's score, to me alone
 )
 
 const (

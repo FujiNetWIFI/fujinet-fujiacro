@@ -1,0 +1,22 @@
+# the chat: rows as they come, back through them and down again
+until ST_PHASE 0 900
+wait 100
+check wait
+type HELLO_THERE
+check typed
+key ENT
+wait 60
+check said
+key ENT
+until ST_PHASE 1 900
+wait 120
+check deal
+hold up 120
+wait 60
+snap back
+hold down 200
+wait 60
+check down
+hold left 4
+wait 60
+check scores

@@ -1,0 +1,27 @@
+# a bad line (EXTRA: badlink.py): the game goes on
+until ST_PHASE 0 900
+wait 60
+key ENT
+until ST_PHASE 1 900
+wait 60
+phrase
+wait 200
+snap mid
+key ENT
+wait 120
+check in
+until ST_PHASE 2 1800
+wait 100
+check vote
+key 3
+key ENT
+wait 90
+check voted
+until ST_PHASE 3 1500
+wait 100
+check result
+hold up 60
+hold down 100
+wait 60
+check end
+xram NLINK 16

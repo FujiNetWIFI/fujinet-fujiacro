@@ -190,6 +190,42 @@ func TestPrivateStaysPrivate(t *testing.T) {
 	}
 }
 
+// A client with little room asks for old rows, up and down, and for the
+// scores; one with few letters gets no others.
+func TestOldRows(t *testing.T) {
+	t.Parallel()
+	_, addr := start(t, game.Settings{Write: 60, Vote: 60, Talk: 60, Goal: 30, Bots: 4})
+	a := join(t, addr, "ANN", client.Shape{Cols: 16, Hist: 5, Caps: proto.CapUpper | proto.CapFew})
+	a.Say("isn't it (almost) time, Bob? #1!")
+	a.Scores()
+	if err := a.Until(3*time.Second, func() bool { return strings.Contains(strip(text(a)), "SCORES:ANN0.FIRSTTO30.") }); err != nil {
+		t.Fatal(err, text(a))
+	}
+	if !strings.Contains(strip(text(a)), "ISNTIT-ALMOST-TIME.BOB?NO.1.") {
+		t.Fatal(text(a))
+	}
+	n := len(a.Lines)
+	for _, up := range []bool{false, true} {
+		a.Old = nil
+		at, want := a.Lines[n-5].Num, []client.Line{a.Lines[n-5], a.Lines[n-4], a.Lines[n-3]}
+		if up {
+			want = []client.Line{a.Lines[n-5], a.Lines[n-6], a.Lines[n-7]}
+		}
+		a.Again(at, 3, up)
+		a.Again(at+5, 9, false) // past the end: nothing
+		if err := a.Until(3*time.Second, func() bool { return len(a.Old) >= 3 }); err != nil {
+			t.Fatal(err)
+		}
+		a.Until(200*time.Millisecond, func() bool { return false })
+		if fmt.Sprint(a.Old) != fmt.Sprint(want) {
+			t.Fatalf("up %v: %v, not %v", up, a.Old, want)
+		}
+	}
+	if len(a.Lines) != n || a.Resyncs != 0 {
+		t.Fatal("the count of rows was upset")
+	}
+}
+
 func TestErrorsAndRooms(t *testing.T) {
 	t.Parallel()
 	_, addr := start(t, quick)

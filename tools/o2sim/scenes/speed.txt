@@ -1,0 +1,13 @@
+# how many passes of the main loop there are to a frame: each writes HK
+until ST_PHASE 0 900
+wait 60
+key ENT
+until ST_PHASE 1 900
+wait 30
+tap HK 1
+pc
+wait 300
+pc
+type A_QUICK_BROWN_FOX
+wait 60
+check after

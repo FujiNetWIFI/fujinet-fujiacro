@@ -1,0 +1,20 @@
+# a short game to its end (DEVSET: -goal 1), and another one
+until ST_PHASE 0 900
+wait 60
+key ENT
+until ST_PHASE 1 900
+wait 40
+phrase
+key ENT
+until ST_PHASE 2 1500
+wait 60
+key 1
+key ENT
+until ST_PHASE 4 2500
+wait 150
+check over
+snap over2
+key ENT
+until ST_PHASE 1 900
+wait 90
+check anew

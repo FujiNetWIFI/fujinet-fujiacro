@@ -1,0 +1,17 @@
+# the console's RESET in the middle of a game: the seat again, and its score
+until ST_PHASE 0 600
+wait 60
+key ENT
+until ST_PHASE 1 600
+wait 60
+type HALF
+reset
+wait 200
+check again
+until ST_PHASE 2 1500
+wait 60
+check vote
+key 2
+key ENT
+wait 60
+check voted

@@ -476,6 +476,28 @@ func (g *Game) list(to int) {
 	}
 }
 
+// Scores tells seat everyone's score, the best first.
+func (g *Game) Scores(seat int) {
+	if seat >= 0 && g.pay(seat) {
+		g.scores(seat)
+	}
+}
+
+func (g *Game) scores(seat int) {
+	var by []int
+	for i := range g.Seats {
+		if g.Seats[i].Used {
+			by = append(by, i)
+		}
+	}
+	slices.SortStableFunc(by, func(a, b int) int { return g.Seats[b].Score - g.Seats[a].Score })
+	var all []string
+	for _, i := range by {
+		all = append(all, fmt.Sprintf("%s %d", g.Seats[i].Name, g.Seats[i].Score))
+	}
+	g.note(seat, "Scores: %s. First to %d.", strings.Join(all, ", "), g.Set.Goal)
+}
+
 // List shows seat the entries again.
 func (g *Game) List(seat int) {
 	if seat >= 0 && g.Phase == proto.PhVote && g.pay(seat) {
@@ -682,8 +704,11 @@ func (g *Game) command(seat int, text string) {
 	case "start":
 		g.Start(seat)
 		return
+	case "scores":
+		g.scores(seat)
+		return
 	case "help":
-		g.note(seat, "/start begins. While writing, . in front of a line makes it chat.")
+		g.note(seat, "/start begins, /scores shows the scores. While writing, . in front of a line makes it chat.")
 		g.note(seat, "Host: /write /vote /talk (seconds), /goal (points), /bots (0: none).")
 		return
 	}

@@ -1,0 +1,33 @@
+# how fast it takes typing: keys held 3 frames, 3... all of them must be there
+until ST_PHASE 0 900
+wait 60
+typing 3
+type THE_QUICK_BROWN_FOX_JUMPS_OVER_IT
+xram TLEN 1
+xram TYPED 61
+key ENT
+wait 60
+check said
+typing 2
+type 1234567890
+xram TLEN 1
+xram TYPED 10
+key CLR 60
+xram TLEN 1
+type ABC
+key * 4
+key CLR
+wait 5
+xram TLEN 1
+type HI
+key * 4
+key ?
+key ENT
+wait 40
+check mark
+type .X
+key ENT
+type ANDMORE
+wait 60
+xram TLEN 1
+xram TYPED 10

@@ -13,6 +13,13 @@ type Line struct {
 	Text              string
 }
 
+var few = strings.NewReplacer("'", "", `"`, "", "`", "", "!", ".", ",", ".", ";", ":", "(", "-", ")", "-",
+	"[", "-", "]", "-", "{", "-", "}", "-", "<", "-", ">", "-", "_", "-", "~", "-", "|", "I", "\\", "/", "&", "+",
+	"@", " AT ", "#", "NO.", "%", " PCT", "^", "")
+
+// Few folds text to the letters a CapFew client has.
+func Few(text string) string { return few.Replace(text) }
+
 // Wrap breaks what was said into rows of cols letters. The rows after the
 // first are set in a little, and carry no lead.
 func Wrap(it game.Item, cols int, upper bool) []Line {

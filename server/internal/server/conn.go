@@ -23,6 +23,7 @@ var (
 var MaxConns int64 = 256
 
 const keepLines = 128 // rows kept for a client that lost some
+const maxAgain = 32   // frames waiting, past which no old rows are added
 
 // Serve accepts stream clients on ln until it fails.
 func (s *Server) Serve(ln net.Listener) error {
@@ -71,6 +72,7 @@ type conn struct {
 	cols    int
 	hist    int
 	upper   bool
+	few     bool
 	plat    byte
 	last    []byte   // the STATE the client has once q is out
 	q       [][]byte // frames waiting to go out
@@ -177,7 +179,7 @@ func (c *conn) frame(typ byte, p []byte) bool {
 		c.name = ident(p[proto.HName : proto.HName+proto.NameLen])
 		copy(c.id[:], p[proto.HID:])
 		c.cols, c.hist = int(p[proto.HCols]), int(p[proto.HHist])
-		c.upper, c.plat = p[proto.HCaps]&proto.CapUpper != 0, p[proto.HPlat]
+		c.upper, c.few, c.plat = p[proto.HCaps]&proto.CapUpper != 0, p[proto.HCaps]&proto.CapFew != 0, p[proto.HPlat]
 		c.watch = p[proto.HFlags]&proto.HelloWatch != 0 || c.name == ""
 		e := byte(0)
 		switch {
@@ -248,6 +250,15 @@ func (c *conn) frame(typ byte, p []byte) bool {
 			}
 			c.mu.Unlock()
 		}
+	case proto.SCRows: // row16, how many, 1: going up from there
+		if len(p) < 4 {
+			return false
+		}
+		c.mu.Lock()
+		if len(c.q) < maxAgain { // (a client that asks and asks waits its turn)
+			c.again(int(p[0])|int(p[1])<<8, int(p[2]), p[3] == 1)
+		}
+		c.mu.Unlock()
 	case proto.SCPing:
 		c.mu.Lock()
 		c.ack, c.ackSeq = true, 0 // answered with a commit
@@ -276,6 +287,8 @@ func (c *conn) act(r *Room, act byte, a []byte) {
 		r.g.Start(c.seat)
 	case proto.ActList:
 		r.g.List(c.seat)
+	case proto.ActScore:
+		r.g.Scores(c.seat)
 	case proto.ActLeave:
 		r.g.Drop(c.seat)
 		c.seat = -1
@@ -325,6 +338,9 @@ func (c *conn) listen(r *Room) {
 		if it.N <= c.heard || it.To >= 0 && (it.To != c.seat || it.N <= c.from) {
 			continue
 		}
+		if c.few {
+			it.Text = Few(it.Text)
+		}
 		c.lines = append(c.lines, Wrap(it, c.cols, c.upper)...)
 	}
 	c.heard = r.g.Said()
@@ -364,6 +380,20 @@ func (c *conn) build(r *Room) {
 		}
 		c.queue(proto.CSLine, append([]byte{byte(c.next), byte(c.next >> 8), style, l.Seat, l.Lead}, l.Text...))
 		c.next++
+	}
+}
+
+// again queues n old rows from number at on, or from there up: only what
+// the client has been sent, and we still have. The count goes on as it was.
+func (c *conn) again(at, n int, up bool) {
+	for ; n > 0 && at >= c.first && at < c.next; n-- {
+		l := c.lines[at-c.first]
+		c.queue(proto.CSLine, append([]byte{byte(at), byte(at >> 8), l.Style | proto.LineAgain, l.Seat, l.Lead}, l.Text...))
+		if up {
+			at--
+		} else {
+			at++
+		}
 	}
 }
 

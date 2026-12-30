@@ -1,0 +1,31 @@
+# ten seats: a long list of entries, looked through while the vote is on
+until ST_PHASE 0 900
+wait 60
+key ENT
+until ST_PHASE 1 900
+wait 60
+phrase
+key ENT
+until ST_PHASE 2 2000
+wait 150
+check parked
+hold down 150
+wait 40
+snap lower
+hold up 200
+wait 60
+snap top
+key 2
+key ENT
+wait 90
+check voted
+xram ST_VOTE 1
+watch TOP 1
+hold up 240
+xram TOP 1
+xram NEXTL 1
+snap far
+hold down 300
+wait 60
+xram TOP 1
+check back

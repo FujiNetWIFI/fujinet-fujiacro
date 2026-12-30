@@ -33,6 +33,7 @@
 #define HELLO_LEN       24
 #define HELLO_WATCH     1
 #define CAP_UPPER       1
+#define CAP_FEW         2
 
 /* platforms */
 #define PLAT_TEST       0
@@ -55,6 +56,7 @@
 #define SC_CREDIT       67
 #define SC_PING         80
 #define SC_BYE          66
+#define SC_ROWS         71
 #define CREDIT_QUIET    1
 
 /* server -> client */
@@ -71,6 +73,7 @@
 #define L_LEAD          4
 #define LINE_HDR        5
 #define LINE_RESTART    128
+#define LINE_AGAIN      64
 #define ST_CHAT         0
 #define ST_SYSTEM       1
 #define ST_NOTE         2
@@ -90,6 +93,7 @@
 #define ACT_START       2
 #define ACT_LIST        3
 #define ACT_LEAVE       4
+#define ACT_SCORE       5
 
 /* phases */
 #define PH_WAIT         0

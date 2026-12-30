@@ -1,0 +1,33 @@
+# no keys: the title, a name, the rooms, a room; out of it, and in again
+wait 60
+snap title
+key ENT
+wait 20
+snap name
+type 4KATE.
+key CLR
+type 9
+snap name2
+key ENT
+until RGOT 4 400
+wait 20
+snap rooms
+press down
+press down
+press up
+wait 10
+snap rooms2
+key ENT
+until ST_CLOCK 0 5
+wait 150
+check inroom
+key CLR
+wait 10
+snap leave
+key CLR
+until RGOT 4 500
+wait 20
+snap rooms3
+press fire
+wait 200
+check room1

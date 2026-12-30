@@ -1,0 +1,9 @@
+# no server: says so; the title; and again
+wait 200
+snap one
+key ENT
+wait 200
+snap two
+key ENT
+wait 60
+snap three

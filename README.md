@@ -95,6 +95,17 @@ line: leave), ENTER sends. The top or lower left button goes on to abc (a letter
 and 123; a vote turns 123 on by itself. The disc looks back through the chat, the lower right button turns
 the sound off. With an ECS its keyboard types too: the left arrow deletes, ESC leaves.
 
+## The Odyssey 2 client
+
+`make o2 SERVER=host:9917` makes `r2r/o2/acro.bin` for the FujiNet cartridge, on an Odyssey 2 or a PAL
+Videopac G7000: 16 columns, capitals. It is the client again in 8048 assembly; it wants Macroassembler AS
+(`ASL`, `P2BIN`: by default `~/asl/asl` and `~/asl/p2bin`). There is no Odyssey 2 cartridge board yet: it
+has run in emulators only.
+
+Keys: ENTER sends (between games: starts one), CLEAR deletes and repeats when held, twice on an empty line
+leaves. The keyboard's multiply key first makes a mark of the next key. The stick looks back through the
+chat, to the left or right shows the scores; its button turns the sound off and on.
+
 `src/` is shared by the clients to come (`net.c` the link, `play.c` the game's screen,
 `menus.c`, `appkey.c`); `src/atari/` is the machine: `scr.c` and `dsp.s` the text screen,
 `input.c` the keyboard, `nstream.s` FujiNet's netstream, `snd.s` the sounds. `src/apple2/`
@@ -113,6 +124,8 @@ terminal's line), `h89io.asm` the console and the clock, `fbport.c`, `nstrans.c`
 through the card's port, `tpa.asm` HDOS's memory check.
 `src/intv/` is its own program: `net.bas`, `play.bas` and `menus.bas` as the C files, `edit.bas` the typing,
 `t9.asm` the dictionary's search (`tools/intv/words.txt`, packed by `mkdict.py`), `memory.bas` where all is.
+`src/o2/` is its own program too, a file for each 2K page of code: `net.inc` the link, `chat.inc` the rows,
+`play.inc`, `menu.inc`; `fixed.inc` draws the seven lines, `equ.inc` and `ram.inc` are where all is.
 
 Tests: `tools/atarisim/rig.sh SCRIPT OUTDIR` plays a script live against a private server and
 fujinet-pc, on a cycle-exact emulator (`make -C tools/atarisim lib asim`) or FujiNet Go Atari
@@ -138,11 +151,14 @@ desktop's own).
 `tools/intvsim/` is the same for the Intellivision (`ECS=1`, `PAL=1`, `LOBBY=1` from the Lobby's ROM), on
 jzIntv and fujinet-pc-rs232 (`make -C src/intv rig`); its `check` holds the screen to the one
 `server/cmd/acrotap` makes from the same bytes.
+`tools/o2rig/rig.sh` is the same for the Odyssey 2 (scenarios in `tools/o2sim/scenes`), on MAME
+(`O2SIM_MACHINE=videopac`: PAL) or FujiNet Go Odyssey 2's core (`O2SIM_GO=1`, `tools/o2go/build.sh`);
+`tools/o2sim/torn.py` looks for frames drawn while the chat was moving.
 
 ## Where it runs
 
 The server is `acrod.service` on fujinet.online:9917 (`server/acrod.service`, `server/install.sh`);
 the disks are `atari/acro.atr`, `apple2/acro.po`, `coco/acro.dsk`,
 `msdos/acro.img`, `adam/acro.ddp`, `zxspectrum/acro.tap`, `h89/acro.h8d`,
-`h89-hdos/acro.h8d` and `intv/acro.rom` under `tnfs://apps.irata.online/fujiacro/`, built with
+`h89-hdos/acro.h8d`, `intv/acro.rom` and `o2/acro.bin` under `tnfs://apps.irata.online/fujiacro/`, built with
 `SERVER=fujinet.online:9917`.

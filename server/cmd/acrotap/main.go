@@ -25,7 +25,7 @@ import (
 
 var shapes = map[int]screen.Shape{
 	40: {Cols: 40, Rows: 24, Scores: 2}, 32: {Cols: 32, Rows: 24, Scores: 2},
-	20: {Cols: 20, Rows: 12, Scores: 1, Foot: 1},
+	20: {Cols: 20, Rows: 12, Scores: 1, Foot: 1}, 16: {Cols: 16, Rows: 7, Upper: true},
 }
 
 func write(path string, sh screen.Shape, c *client.Client) {
@@ -94,7 +94,7 @@ func serve(console net.Conn, server, path string, sh screen.Shape) {
 }
 
 func main() {
-	cols := flag.Int("cols", 20, "the client's columns: 40, 32 or 20")
+	cols := flag.Int("cols", 20, "the client's columns: 40, 32, 20 or 16")
 	path := flag.String("out", "tap.txt", "where the screens go")
 	flag.Parse()
 	sh, ok := shapes[*cols]

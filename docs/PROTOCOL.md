@@ -39,6 +39,9 @@ The server drops a client it has not heard from for 35 seconds.
 - `C` taken (, 1): credit.
 - `P` keepalive, answered with a commit.
 - `B` leave and hang up.
+- `G` row16, n, up: n old rows again, from row16 on, or (up 1) from there up. For
+  a client that keeps few. What the server no longer has (it keeps 128 rows) or
+  has not sent yet does not come.
 
 ### HELLO
 
@@ -48,7 +51,8 @@ The server drops a client it has not heard from for 35 seconds.
   and bytes on a new link take the seat over from the old link.
 - 20 the chat's columns, 12 to 80
 - 21 how many rows of earlier chat it wants
-- 22 capabilities: 1 `CAP_UPPER`, capitals only
+- 22 capabilities: 1 `CAP_UPPER`, capitals only; 2 `CAP_FEW`, no letters but A-Z,
+  0-9 and `. : ? + - * / = $`: the server folds the rest before it breaks the rows
 - 23 platform id, for the logs
 
 A name in use gets a number (`ANN2`). Someone whose link dropped gets their seat
@@ -69,6 +73,7 @@ client watches, its seat 255.
 - `ACT_START` 2: begin a game (as `/start`).
 - `ACT_LIST` 3: the entries again, to you alone.
 - `ACT_LEAVE` 4: get up, and go on watching.
+- `ACT_SCORE` 5: everyone's score, to you alone (as `/scores`).
 
 ## Server to client
 
@@ -86,6 +91,9 @@ Rows a line was broken into are set in by a space or two, and have a lead of 0.
 
 Style: 0 chat, 1 the game speaking, 2 the game speaking to you alone, 3 new
 letters, 4 an entry, 5 a win, 6 an entry with its votes and author.
+
+A row asked for with `G` has bit 6 of the style set (`LINE_AGAIN`): it is not the
+next row, and says nothing of the count.
 
 Rows are numbered from 0. Bit 7 of the style (`LINE_RESTART`) marks the first row
 after a HELLO or an `R`. A client:

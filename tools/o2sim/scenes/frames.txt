@@ -1,0 +1,14 @@
+# every frame of busy stretches, for tools/o2sim/torn.py
+until ST_PHASE 0 900
+wait 90
+key ENT
+burst begin 150
+until ST_PHASE 1 900
+burst write 90
+typing 3
+phrase 2
+burst typed 60
+key ENT
+burst say 90
+burststick up 120 up
+burststick down 120 down

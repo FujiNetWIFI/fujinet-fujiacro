@@ -45,6 +45,7 @@ type Client struct {
 	Acked   byte
 	Rooms   [][]byte
 	Lines   []Line
+	Old     []Line // rows sent again (Again)
 	Err     byte
 	Resyncs int
 	Garble  func(b byte) (byte, bool) // tests: change or lose (false) a byte
@@ -105,7 +106,17 @@ func (c *Client) SayIn(turn byte, text string) error {
 	return c.act(append([]byte{proto.ActSay, turn}, text...)...)
 }
 func (c *Client) Start() error { return c.act(proto.ActStart) }
-func (c *Client) Bye() error   { return c.send(proto.SCBye, nil) }
+
+// Again asks for n old rows from number at on, or from there up.
+func (c *Client) Again(at, n int, up bool) error {
+	p := []byte{byte(at), byte(at >> 8), byte(n), 0}
+	if up {
+		p[3] = 1
+	}
+	return c.send(proto.SCRows, p)
+}
+func (c *Client) Scores() error { return c.act(proto.ActScore) }
+func (c *Client) Bye() error    { return c.send(proto.SCBye, nil) }
 
 func (c *Client) resync() error {
 	c.lost = true
@@ -192,6 +203,10 @@ func (c *Client) apply(typ byte, p []byte) error {
 			break
 		}
 		n, style := int(p[0])|int(p[1])<<8, p[proto.LStyle]
+		if style&proto.LineAgain != 0 {
+			c.Old = append(c.Old, Line{n, style &^ proto.LineAgain, p[proto.LSeat], p[proto.LLead], string(p[proto.LineHdr:])})
+			break
+		}
 		ahead := int(int16(uint16(n - c.next)))
 		if style&proto.LineRestart != 0 {
 			c.lost = false
